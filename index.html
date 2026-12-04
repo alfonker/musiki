@@ -224,7 +224,7 @@ footer{padding-top:30px;color:var(--muted);font-size:16px}
 @media (max-width:520px){.posgrid,.allroots,.chordgrid{grid-template-columns:1fr}.labelmode span.lbl{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .ovintro p{margin:.45em 0}.ovabc{padding-left:1.2em;margin-top:.2em!important}.ovrest{margin-top:1.4em!important;margin-bottom:.2em!important}
-</style>
+.btrow{flex-wrap:wrap;gap:6px 8px!important;align-items:center}.btrow .btplay{min-width:92px}.btl{display:inline-flex;align-items:center;gap:4px;font-size:14px}.btl input[type=range]{width:110px}.btl output{font-family:var(--f-mono);min-width:2.5em}.btmsg{font-size:13px}.btpk{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}.btpk-in{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:760px;width:100%;padding:14px 16px;display:grid;gap:8px}.btpk-h{display:flex;gap:10px;align-items:baseline}.btpk-x{margin-left:auto;font-size:22px;background:none;border:0;color:var(--ink);cursor:pointer;min-width:44px;min-height:44px}.btpk fieldset{border:1px solid var(--line);border-radius:4px;display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 10px}.btpk label{display:inline-flex;gap:5px;align-items:center;font-size:15px;min-height:30px}.btpk-f button,.btpick{font:inherit;font-size:14px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:4px 9px;cursor:pointer}.songb{margin-top:32px;display:grid;gap:10px}.songb h3{margin:0}.sgctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.sgblocks{margin:0;padding-left:26px;display:grid;gap:8px}.sgblk{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:grid;gap:6px}.sgblk.btnow{box-shadow:inset 3px 0 0 var(--accent)}.sgtop{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.sgchs{display:flex;flex-wrap:wrap;gap:4px}.sgch{font-family:var(--f-mono);font-size:15px;background:var(--chip);border-radius:3px;padding:2px 8px}.sgch.btnow{background:var(--accent);color:var(--on)}.sgops{flex-wrap:wrap;gap:4px 6px!important}.sgops output{font-family:var(--f-mono);min-width:2em;text-align:center}.sgadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sgpick{max-width:100%;font:inherit;font-size:15px}.sgadd button,.btadd{font:inherit;font-size:14px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:4px 9px;cursor:pointer}.songb select{font:inherit;font-size:15px}.cell.btnow{background:var(--chip);box-shadow:inset 0 -3px 0 var(--accent)}</style>
 
 <div class="wrap">
 <header class="site">
@@ -347,6 +347,7 @@ footer{padding-top:30px;color:var(--muted);font-size:16px}
   <input type="search" id="pfind" placeholder="Find a song or progression" data-ph-tr="Şarkı ya da yürüyüş ara" aria-label="Find">
 </div>
 <div id="proglist"></div>
+<section id="songb" class="songb"></section>
 <div id="pfloat" class="pfloat" role="group" aria-label="Page key"><span class="meta" data-tr="Sayfa tonu">Page key</span><div class="seg"><button data-t="-1" aria-label="Transpose all down">−</button><span id="pfkeywrap"></span><button data-t="1" aria-label="Transpose all up">+</button><button data-t="0" title="Reset all" data-tr="sıfırla">reset</button></div><a href="#top" class="meta" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" data-tr="↑ yukarı">↑ top</a></div>
 <footer id="progfoot"></footer>
 </div>
@@ -798,12 +799,13 @@ function drawProgs(){
     var hay=(p.n[0]+" "+p.n[1]+" "+p.rn+" "+p.t+" "+p.s.join(" ")).toLowerCase();
     if(q&&hay.indexOf(q)<0)return;shown++;gn++;var sk=SUBORD[g]?subGroup(pi,g):'';if(sk&&sk!==lastSub){gh+='<h4 class="psub">'+esc(SUBT(sk))+'</h4>';lastSub=sk}
     var note=p.x[LANG==="tr"?1:0];
-    gh+='<article class="prog" data-pi="'+pi+'">'+progInner(pi)+(note?'<p class="meta">'+esc(note)+'</p>':'')+(p.s.length?songList(p,q):'<p class="meta empty">'+(p.v?L("No example song named in the video for this one.","Videoda bunun için örnek şarkı adı geçmiyor."):L("The source names no example songs.","Kaynakta örnek şarkı adı geçmiyor."))+'</p>')+'</article>';
+    gh+='<article class="prog" data-pi="'+pi+'">'+progInner(pi)+(typeof BT!=="undefined"&&BT?BT.row(pi):"")+(note?'<p class="meta">'+esc(note)+'</p>':'')+(p.s.length?songList(p,q):'<p class="meta empty">'+(p.v?L("No example song named in the video for this one.","Videoda bunun için örnek şarkı adı geçmiyor."):L("The source names no example songs.","Kaynakta örnek şarkı adı geçmiyor."))+'</p>')+'</article>';
   });
   if(gn)h+='<div class="vgroup"><h3>'+GT(g)+' <span class="meta">'+gn+'</span></h3>'+gh+'</div>';
   });
   if(!shown)h='<p class="meta empty" style="padding-top:20px">'+L("Nothing matches that search.","Bu aramayla eşleşen bir şey yok.")+'</p>';
   plist.innerHTML=h;
+  if(typeof BT!=="undefined"&&BT){BT.drawSong();BT.sync()}
 }
 function progBase(pi){return (groups().blues.indexOf(pi)>=0&&PROGS[pi].m==="M")?9:0}
 function progT(pi){return ps.t+progBase(pi)+(ps.loc[pi]||0)}
@@ -940,10 +942,378 @@ function progLede(){
    n+' progressions and '+ns+' example songs from web sources, each linked on its card ('+srcs+'). Shown in C major or A minor by default, blues in A; transpose moves everything together. Numerals are always measured from the tonic\'s major scale, so A minor\'s F chord is ♭VI. Song titles link to a YouTube video found by searching title and artist; hover a link to see which video it is.',
    'Her kartta bağlantısı verilen internet kaynaklarından ('+srcs+') '+n+' yürüyüş ve '+ns+' örnek şarkı. Varsayılan olarak Do majör ya da La minörde, blues yürüyüşleri La\'da gösterilir; transpoze hepsini birlikte kaydırır. Romen rakamları her zaman toniğin majör dizisine göre ölçülür, yani La minördeki F akoru ♭VI\'dır. Şarkı adları, ad ve sanatçıyla yapılan aramada bulunan bir YouTube videosuna bağlanır; hangi video olduğunu görmek için bağlantının üzerine gel.');
   document.getElementById("progfoot").innerHTML=L(
-   'David Bennett entries were extracted from the auto-generated captions of each video and cross-checked against the video chapters. Cohen and Dylan entries come from the user-transcribed charts on Cohen Chords and dylanchords: keys and numerals were worked out by script, and each example was checked against the chart, not against the recording. The other entries follow the article linked on the card.',
-   'David Bennett girdileri her videonun otomatik altyazılarından çıkarıldı ve video bölümleriyle karşılaştırıldı. Cohen ve Dylan girdileri Cohen Chords ve dylanchords\'taki kullanıcı transkripsiyonlarından geliyor: ton ve numaralar betikle çıkarıldı, her örnek kayıtla değil şemayla karşılaştırıldı. Diğer girdiler kartta bağlantısı verilen makaleye dayanıyor.');
+   'David Bennett entries were extracted from the auto-generated captions of each video and cross-checked against the video chapters. Cohen and Dylan entries come from the user-transcribed charts on Cohen Chords and dylanchords: keys and numerals were worked out by script, and each example was checked against the chart, not against the recording. The other entries follow the article linked on the card. The Acoustic, Rock, Hard rock and Custom buttons (on each card and in the song builder) play recorded instrument samples, fetched on first press: MIDI.js renders of the MusyngKite (CC BY-SA 3.0) and Fluid R3 (CC BY 3.0) soundfonts by gleitz and paulrosen, the Smolken double bass (royalty-free), the Versilian Community Sample Library cajon and tambourine (CC0) and the FreePats ukulele (CC0). Every chord the band plays is built from the numeral shown on the card.',
+   'David Bennett girdileri her videonun otomatik altyazılarından çıkarıldı ve video bölümleriyle karşılaştırıldı. Cohen ve Dylan girdileri Cohen Chords ve dylanchords\'taki kullanıcı transkripsiyonlarından geliyor: ton ve numaralar betikle çıkarıldı, her örnek kayıtla değil şemayla karşılaştırıldı. Diğer girdiler kartta bağlantısı verilen makaleye dayanıyor. Akustik, Rock, Hard rock ve Kendi grubun düğmeleri (her kartta ve şarkı oluşturucuda), ilk basışta indirilen gerçek enstrüman kayıtlarını çalar: gleitz ve paulrosen\'in MusyngKite (CC BY-SA 3.0) ve Fluid R3 (CC BY 3.0) soundfont dönüşümleri, Smolken kontrbası (telifsiz), Versilian Community Sample Library cajon ve tefi (CC0) ve FreePats ukulelesi (CC0). Grubun çaldığı her akor karttaki Romen rakamından üretilir.');
 }
 function ovCount(){var n=PROGS.length,so={};PROGS.forEach(function(p){p.s.forEach(function(x){so[x.split("|").slice(0,2).join("|")]=1})});document.getElementById("ovcount").textContent=L("Put together to be of some use for songwriting and the like: "+n+" chord progressions and "+Object.keys(so).length+" example songs.","Şarkı markı işlerine faydası olsun maksadıylan: "+n+" akor yürüyüşü ve "+Object.keys(so).length+" örnek şarkı.")}
+/* ---------- backing tracks (Acoustic / Rock) ---------- */
+var BT=(function(){
+  var GL="https://gleitz.github.io/midi-js-soundfonts/",VC="https://smpldsnds.github.io/sgossner-vcsl/Idiophones/Struck%20Idiophones/";
+  /* every source below was checked to load cross-origin; licences in the page footer */
+  var SRC={
+    steelA:{t:"mjs",url:GL+"MusyngKite/acoustic_guitar_steel-mp3.js",lo:38,hi:84},
+    steelB:{t:"mjs",url:GL+"FluidR3_GM/acoustic_guitar_steel-mp3.js",lo:38,hi:84},
+    nylon:{t:"mjs",url:GL+"MusyngKite/acoustic_guitar_nylon-mp3.js",lo:38,hi:84},
+    uke:{t:"sfz",url:"https://cdn.jsdelivr.net/gh/freepats/ukulele1@master/Ukulele%2020260811.sfz",base:"https://cdn.jsdelivr.net/gh/freepats/ukulele1@master/",ext:null},
+    cello:{t:"mjs",url:GL+"MusyngKite/cello-mp3.js",lo:36,hi:72},
+    dbass:{t:"sfz",url:"https://smpldsnds.github.io/sfzinstruments-dsmolken-double-bass/d_smolken_rubner_bass_pizz.sfz",base:"https://smpldsnds.github.io/sfzinstruments-dsmolken-double-bass/",ext:".m4a",keys:[24,57],vel:[75,120]},
+    piano:{t:"mjs",url:GL+"MusyngKite/acoustic_grand_piano-mp3.js",lo:40,hi:84},
+    cajon:{t:"sfz",url:VC+"Cajon.sfz",base:VC,ext:".m4a"},
+    tamb:{t:"sfz",url:VC+"Tambourine%201.sfz",base:VC,ext:".m4a"},
+    egtrA:{t:"mjs",url:GL+"MusyngKite/overdriven_guitar-mp3.js",lo:38,hi:76},
+    egtrB:{t:"mjs",url:GL+"FluidR3_GM/overdriven_guitar-mp3.js",lo:45,hi:84},
+    ebass:{t:"mjs",url:GL+"MusyngKite/electric_bass_pick-mp3.js",lo:26,hi:52},
+    organ:{t:"mjs",url:GL+"MusyngKite/drawbar_organ-mp3.js",lo:36,hi:84},
+    dgA:{t:"mjs",url:GL+"MusyngKite/distortion_guitar-mp3.js",lo:38,hi:76},
+    dgB:{t:"mjs",url:GL+"FluidR3_GM/distortion_guitar-mp3.js",lo:45,hi:84},
+    ekeys:{t:"mjs",url:GL+"MusyngKite/electric_piano_1-mp3.js",lo:48,hi:84},
+    kit:{t:"mjs",url:"https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/percussion-mp3.js",notes:[36,38,42,43,45,47,48,49,50,51,52,56,60,61,62,63,64,70,75,80,81]}
+  };
+  var BANDS={
+    ac:{parts:["steelA","steelB","nylon","uke","cello","dbass","piano","cajon","tamb"],
+        mix:{steelA:[.55,-.45],steelB:[.45,.45],nylon:[.5,.2],uke:[.5,-.2],cello:[.42,-.1],dbass:[1.1,0],piano:[.38,.05],cajon:[.9,0],tamb:[.32,.3]},
+        name:["Acoustic","Akustik"]},
+    rk:{parts:["egtrA","egtrB","ebass","organ","kit"],
+        mix:{egtrA:[.32,-.6],egtrB:[.26,.6],ebass:[.75,0],organ:[.3,.1],kit:[1.25,0]},
+        name:["Rock","Rock"]},
+    hr:{parts:["dgA","dgB","ebass","ekeys","kit"],
+        mix:{dgA:[.3,-.7],dgB:[.24,.7],ebass:[.55,0],ekeys:[.32,.15],kit:[1.35,0]},
+        fx:{ebass:"drive",ekeys:"drive"},
+        name:["Hard rock","Hard rock"]}
+  };
+  var PNAME={steelA:["steel guitar 1","çelik telli gitar 1"],steelB:["steel guitar 2","çelik telli gitar 2"],nylon:["nylon guitar","naylon telli gitar"],uke:["ukulele","ukulele"],cello:["cello","çello"],dbass:["double bass","kontrbas"],piano:["piano","piyano"],cajon:["cajon","cajon"],tamb:["tambourine","tef"],egtrA:["electric guitar 1","elektro gitar 1"],egtrB:["electric guitar 2","elektro gitar 2"],dgA:["distorted guitar 1","distorsiyonlu gitar 1"],dgB:["distorted guitar 2","distorsiyonlu gitar 2"],ekeys:["electric piano","elektrik piyano"],ebass:["electric bass","bas gitar"],organ:["Hammond organ","Hammond org"],kit:["drums","davul"]};
+  var ctx=null,out=null,cache={},st=null,bpm=92,loop=true;
+  try{var b0=+localStorage.getItem("alf-bt-bpm");if(b0>=40&&b0<=220)bpm=b0;if(localStorage.getItem("alf-bt-loop")==="0")loop=false}catch(e){}
+  var FL=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+  function mname(n){return FL[n%12]+(Math.floor(n/12)-1)}
+  function b64(s){var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+  function decode(ab){return new Promise(function(res,rej){var p=ctx.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)})}
+  function getText(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status+" "+u);return r.text()})}
+  function getBuf(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status+" "+u);return r.arrayBuffer()}).then(decode)}
+  /* MIDI.js soundfont: one base64 mp3 per note */
+  function loadMjs(s){return getText(s.url).then(function(t){var map={},bufs={};t.replace(/"([A-G]b?\d)":\s*"data:audio\/[a-z0-9]+;base64,([^"]+)"/g,function(x,k,v){map[k]=v});
+    var jobs=[],want=s.notes||[];if(!s.notes)for(var q=s.lo;q<=s.hi;q++)want.push(q);want.forEach(function(n){var d=map[mname(n)];if(d)jobs.push(decode(b64(d)).then(function(b){bufs[n]=b}))});
+    return Promise.all(jobs).then(function(){if(!Object.keys(bufs).length)throw new Error("no notes");return {t:"mjs",bufs:bufs}})})}
+  /* small SFZ reader: global/group/region opcodes, key ranges, velocity layers, round robins, tune, volume, offset */
+  function loadSfz(s){return getText(s.url).then(function(t){
+    t=t.replace(/\/\/[^\n]*/g,"");var regs=[],glob={},grp={},cur=null,mode=null;
+    t.split(/(<\w+>)/).forEach(function(tok){var h=/^<(\w+)>$/.exec(tok);if(h){mode=h[1];if(mode==="global")cur=glob={};else if(mode==="group"){cur=grp={}}else if(mode==="region"){cur={};regs.push({g:grp,r:cur,gl:glob})}else cur={};return}
+      if(!cur)return;tok.split(/\n/).forEach(function(l){var m=/^\s*(\w+)=(.*?)\s*$/.exec(l);if(m)cur[m[1]]=m[2]})});
+    regs=regs.map(function(x){var o={};[x.gl,x.g,x.r].forEach(function(src){for(var k in src)o[k]=src[k]});
+      var lo=o.key!==undefined?+o.key:+(o.lokey||0),hi=o.key!==undefined?+o.key:+(o.hikey||127);
+      return {lo:lo,hi:hi,c:o.pitch_keycenter!==undefined?+o.pitch_keycenter:(o.key!==undefined?+o.key:60),tune:+(o.tune||0),vol:+(o.volume||0),off:+(o.offset||0),lv:+(o.lovel||0),hv:+(o.hivel||127),sl:+(o.seq_length||1),sp:+(o.seq_position||1),rel:o.ampeg_release!==undefined?+o.ampeg_release:.3,smp:o.sample}});
+    if(s.keys)regs=regs.filter(function(r){return r.hi>=s.keys[0]&&r.lo<=s.keys[1]});
+    if(s.vel)regs=regs.filter(function(r){return r.lv<=s.vel[1]&&r.hv>=s.vel[0]});
+    return Promise.all(regs.map(function(r){var p=r.smp.replace(/\\/g,"/");if(s.ext)p=p.replace(/\.(wav|flac|ogg)$/i,s.ext);
+      return getBuf(s.base+p.split("/").map(encodeURIComponent).join("/")).then(function(b){r.buf=b})})).then(function(){return {t:"sfz",regs:regs,rr:{}}})})}
+  function load(id){if(!cache[id])cache[id]=(SRC[id].t==="mjs"?loadMjs(SRC[id]):loadSfz(SRC[id])).catch(function(e){delete cache[id];throw e});return cache[id]}
+  function initCtx(){if(ctx)return;var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();
+    var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.2;comp.connect(ctx.destination);
+    out=ctx.createGain();out.gain.value=.8;out.connect(comp);
+    /* room reverb from a decaying-noise impulse */
+    var len=Math.floor(ctx.sampleRate*1.8),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(var c=0;c<2;c++){var d=ir.getChannelData(c),lp=0;for(var i=0;i<len;i++){lp=lp*.6+(Math.random()*2-1)*.4;d[i]=lp*Math.pow(1-i/len,3)}}
+    var cv=ctx.createConvolver();cv.buffer=ir;var wet=ctx.createGain();wet.gain.value=.22;cv.connect(wet);wet.connect(comp);out.rev=cv}
+  /* ---- harmony helpers (all chord tones come from the site's parseRN + QBYK tables) ---- */
+  function chordAt(p,i,tonic){var r=parseRN(p.rn.split(/\s+/)[i]);if(!r||!QBYK[r.q])return null;var root=((tonic+r.semi)%12+12)%12,iv=QBYK[r.q].iv;
+    var pcs=iv.map(function(x){return (root+x[0])%12});var f=iv.filter(function(x){return x[1]===4})[0];
+    return {root:root,q:r.q,pcs:pcs,iv:iv,fifth:f?(root+f[0])%12:null,bass:r.bass!==null?((tonic+r.bass)%12+12)%12:null}}
+  function near(pc,lo,hi,target){var best=null;for(var n=lo;n<=hi;n++)if(n%12===pc&&(best===null||Math.abs(n-target)<Math.abs(best-target)))best=n;return best}
+  function stack(pcs,lo,hi,prev,maxN){/* close-position voicing nearest the previous one */
+    var tones=pcs.slice(0,maxN||pcs.length),best=null,bs=1e9;
+    for(var base=lo;base<lo+12;base++){var v=[],cur=base;if(tones.indexOf(base%12)<0)continue;
+      var order=tones.slice().sort(function(a,b){return ((a-base)%12+12)%12-((b-base)%12+12)%12});
+      order.forEach(function(pc){while(cur%12!==pc)cur++;v.push(cur)});
+      if(v[v.length-1]>hi)continue;var c=v.reduce(function(a,b){return a+b},0)/v.length,sc=prev?Math.abs(c-prev):Math.abs(c-(lo+hi)/2);if(sc<bs){bs=sc;best=v}}
+    return best||tones.map(function(pc){return near(pc,lo,hi,(lo+hi)/2)})}
+  function centre(v){return v.reduce(function(a,b){return a+b},0)/v.length}
+  function shape(inst,ch,pick){var vs=[];try{vs=voicingsFor(inst,ch.root,ch.q,ch.bass)||[]}catch(e){}var tun=INSTS[inst].tun;
+    if(!vs.length)return null;var v=pick(vs);return v.fr.map(function(f,s){return f<0?null:tun[s]+f}).filter(function(n){return n!==null})}
+  function gtrOpen(vs){return vs.filter(function(v){return v.opens>0&&v.mx<=4})[0]||vs[0]}
+  function gtrHigh(vs){return vs.filter(function(v){return v.mn>=5})[0]||vs[vs.length-1]}
+  function gtrMid(vs){return vs.length>1?vs[1]:vs[0]}
+  /* ---- playback ---- */
+  function voice(bus,part,n,t,dur,vel,o){if(st.log)st.log.push([part,n,t]);var inst=st.inst[part];if(!inst)return;o=o||{};var buf,rate=1,g=Math.pow(vel/127,1.5),off=0,rel=o.rel||.25;
+    if(inst.t==="mjs"){buf=inst.bufs[n];if(!buf){var k=Object.keys(inst.bufs).map(Number).sort(function(a,b){return Math.abs(a-n)-Math.abs(b-n)})[0];buf=inst.bufs[k];rate=Math.pow(2,(n-k)/12)}}
+    else{var v127=Math.max(1,Math.min(127,Math.round(vel))),cand=inst.regs.filter(function(r){return n>=r.lo&&n<=r.hi&&v127>=r.lv&&v127<=r.hv});
+      if(!cand.length)cand=inst.regs.filter(function(r){return n>=r.lo&&n<=r.hi});if(!cand.length)return;
+      var sl=cand[0].sl;if(sl>1){var key=n+"|"+cand[0].lv,c=(inst.rr[key]=((inst.rr[key]||0)%sl)+1);cand=cand.filter(function(r){return r.sp===c}).concat(cand)}
+      var r=cand[0];buf=r.buf;rate=Math.pow(2,(n-r.c)/12+r.tune/1200);g*=Math.pow(10,r.vol/20);off=r.off/buf.sampleRate}
+    if(!buf||t<ctx.currentTime)return;
+    var src=ctx.createBufferSource();src.buffer=buf;src.playbackRate.value=rate;var gn=ctx.createGain(),atk=o.atk||.004;
+    gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g,t+atk);src.connect(gn);gn.connect(bus[part]);
+    var end=t+(buf.duration-off)/rate;
+    if(dur){var e=Math.min(t+dur,end);gn.gain.setValueAtTime(g,Math.max(t+atk,e));gn.gain.setTargetAtTime(0,Math.max(t+atk,e),rel/4);end=Math.min(end,e+rel+.05)}
+    if(o.choke){var old=st.choke[o.choke];if(old&&old.end>t){old.g.gain.cancelScheduledValues(t);old.g.gain.setTargetAtTime(0,t,.012)}st.choke[o.choke]={g:gn,end:end}}
+    src.start(t,off);src.stop(end+.05)}
+  function hum(t){return t+(Math.random()-.5)*.012}
+  function hv(v){return Math.max(1,Math.min(127,v*(.92+Math.random()*.16)))}
+  function strum(bus,part,notes,t,dur,vel,down,gap,max){var ns=down?notes.slice():notes.slice().reverse();if(max)ns=ns.slice(0,max);
+    ns.forEach(function(n,i){voice(bus,part,n,t+i*gap,dur,vel*(down?1:.75)*(1-i*.03),{choke:part+"|"+(down?notes.indexOf(n):notes.indexOf(n))})})}
+  /* one bar of one band; b = absolute bar number, i = chord index */
+  /* bar k of whatever is playing: a card, or the song built at the bottom */
+  function seqLen(){if(st.pi==="song")return songBars().length;return PROGS[st.pi].rn.split(/\s+/).length}
+  function seqAt(k){if(st.pi==="song"){var L0=songBars();if(!L0.length)return null;return L0[k%L0.length]}
+    var p=PROGS[st.pi],n=p.rn.split(/\s+/).length,i=k%n;return {p:p,i:i,n:n,tonic:tonicOf(p.m,progT(st.pi)),swing:groups().blues.indexOf(st.pi)>=0,first:i===0,last:i===n-1,mk:{i:i}}}
+  function bar(b,d,t0){if(!d)return;var p=d.p,i=d.i,tonic=d.tonic,ch=chordAt(p,i,tonic);if(!ch)return;
+    var beat=60/st.bpm,sw=d.swing;function T(pos){var w=Math.floor(pos),fr=pos-w;if(sw&&Math.abs(fr-.5)<1e-6)fr=2/3;return t0+(w+fr)*beat}
+    var bus=st.bus,last=d.last,first=d.first,bassPc=ch.bass!==null?ch.bass:ch.root;
+    if(st.band==="cu"){custBar(b,d,t0,ch,T,beat,first,last,bus,bassPc)}
+    else if(st.band==="ac"){
+      var sA=shape("gtr",ch,gtrOpen)||stack(ch.pcs,52,67),sB=shape("gtr",ch,gtrHigh)||stack(ch.pcs,57,72),sN=shape("gtr",ch,gtrMid)||stack(ch.pcs,48,67),sU=shape("uke",ch,function(v){return v[0]})||stack(ch.pcs,60,76);
+      /* steel 1: D . D U . U D U */
+      [[0,1],[1,1],[1.5,0],[2.5,0],[3,1],[3.5,0]].forEach(function(x){strum(bus,"steelA",sA,hum(T(x[0])),beat*1.1,x[1]?82:62,x[1],.011,x[1]?0:4)});
+      /* steel 2: higher-position voicing, syncopated */
+      [[0,1,84],[1.5,0,60],[2.5,1,72],[3.5,0,58]].forEach(function(x){strum(bus,"steelB",sB,hum(T(x[0])),beat*1.4,x[2],x[1],.009,x[1]?0:3)});
+      /* nylon: fingerpicked eighths */
+      var L=sN.length,pat=[0,L-3,L-2,L-1,Math.min(1,L-1),L-2,L-3,L-2];
+      pat.forEach(function(k,j){k=Math.max(0,Math.min(L-1,k));voice(bus,"nylon",sN[k],hum(T(j/2)),beat*(j%4===0?2:1.2),hv(j%4===0?70:56),{choke:"nylon|"+k})});
+      /* ukulele: light down-strums on 1 and 3, muted chucks on 2 and 4 */
+      [0,2].forEach(function(x){strum(bus,"uke",sU,hum(T(x)),beat*.9,hv(66),true,.012)});
+      [1,3].forEach(function(x){voice(bus,"uke",48,hum(T(x)),0,hv(90))});
+      /* cello: quarter-note arpeggio, up on even bars, down on odd */
+      var c0=near(bassPc,36,47,41),ct=[c0],cur=c0;while(ct.length<4){cur++;if(ch.pcs.indexOf(cur%12)>=0)ct.push(cur)}
+      if(b%2)ct=[ct[3],ct[2],ct[1],ct[0]];
+      ct.forEach(function(n,j){voice(bus,"cello",n,hum(T(j)),beat*1.02,hv(76),{atk:.035,rel:.18})});
+      /* double bass: root (or slash bass) and fifth */
+      var b1=near(bassPc,28,40,33),b2=ch.bass!==null?b1:near(ch.fifth!==null?ch.fifth:ch.root,28,45,b1+5);
+      voice(bus,"dbass",b1,hum(T(0)),beat*1.7,hv(100),{rel:.15});voice(bus,"dbass",b2,hum(T(2)),beat*1.7,hv(92),{rel:.15});
+      /* piano: soft half notes, voice-led */
+      var pv=stack(ch.pcs,55,74,st.pprev);st.pprev=centre(pv);
+      [0,2].forEach(function(x){pv.forEach(function(n,j){voice(bus,"piano",n,hum(T(x))+j*.006,beat*1.9,hv(x?44:52),{rel:.35})})});
+      /* cajon: bass on 1 and 3, slap on 2 and 4, ghost notes */
+      [[0,62,100],[1,60,96],[1.75,60,40],[2,62,92],[2.5,61,58],[3,60,100],[3.75,60,38]].forEach(function(x){voice(bus,"cajon",x[1],hum(T(x[0])),0,hv(x[2]))});
+      if(last)[[3.5,60,60]].forEach(function(x){voice(bus,"cajon",x[1],hum(T(x[0])),0,hv(x[2]))});
+      /* tambourine: backbeats plus soft offbeats */
+      [[.5,40],[1,96],[1.5,40],[2.5,40],[3,96],[3.5,40]].forEach(function(x){voice(bus,"tamb",60,hum(T(x[0])),0,hv(x[1]))});
+    }else if(st.band==="hr"){
+      var hr=near(ch.root,40,51,45),hpw=[hr,ch.fifth!==null?near(ch.fifth,hr+1,hr+12,hr+7):hr+12,hr+12];
+      [0,.25,.5,.75,2,2.25,2.5,2.75].forEach(function(x){strum(bus,"dgA",hpw,hum(T(x)),beat*.2,hv(x%1?76:96),true,.004)});
+      [1,3].forEach(function(x){strum(bus,"dgA",hpw,hum(T(x)),beat*.95,hv(100),true,.006)});
+      var hg=shape("gtr",ch,gtrHigh)||stack(ch.pcs,55,72);hg=hg.filter(function(n){return n>=50});if(hg.length<3)hg=stack(ch.pcs,55,72);
+      [0,2].forEach(function(x){strum(bus,"dgB",hg,hum(T(x)),beat*1.95,hv(92),true,.01)});
+      var hb=near(bassPc,28,39,33);[0,.25,.5,.75,1,2,2.25,2.5,2.75,3].forEach(function(x){voice(bus,"ebass",hb,hum(T(x)),beat*(x%1||x===0||x===2?.22:.9),hv(x%1?84:104),{rel:.06,choke:"hb"})});
+      var kv=stack(ch.pcs,58,79,st.kprev);st.kprev=centre(kv);
+      [0,2].forEach(function(x){kv.forEach(function(n,j){voice(bus,"ekeys",n,hum(T(x))+j*.004,beat*1.9,hv(80),{rel:.25})})});
+      var K2=36,S2=38,RD=51,CR2=49,CH=52;
+      voice(bus,"kit",first?CR2:CH,T(0),0,first?112:90);
+      for(var q=0;q<8;q++)voice(bus,"kit",K2,hum(T(q/2)),0,hv(q%2?96:112));
+      [1,3].forEach(function(x){voice(bus,"kit",S2,hum(T(x)),0,hv(118))});
+      [1,2,3].forEach(function(x){voice(bus,"kit",RD,hum(T(x)),0,hv(84))});
+      if(last&&d.n>1)[[3,48,100],[3.25,47,100],[3.5,45,104],[3.75,43,108]].forEach(function(x){voice(bus,"kit",x[1],hum(T(x[0])),0,hv(x[2]))});
+    }else{
+      var root=near(ch.root,40,51,45),pw=[root,ch.fifth!==null?near(ch.fifth,root+1,root+12,root+7):root+12,root+12];
+      for(var e=0;e<8;e++)strum(bus,"egtrA",pw,hum(T(e/2)),beat*.42,hv(e%2?70:92),true,.006);
+      var g2=shape("gtr",ch,gtrHigh)||stack(ch.pcs,55,72);g2=g2.filter(function(n){return n>=50});if(g2.length<3)g2=stack(ch.pcs,55,72);
+      [[0,1.4,88],[1.5,.9,72],[2.5,.4,70],[3,1,82]].forEach(function(x){strum(bus,"egtrB",g2,hum(T(x[0])),beat*x[1],hv(x[2]),true,.008)});
+      var eb=near(bassPc,28,39,33);for(e=0;e<8;e++)voice(bus,"ebass",eb,hum(T(e/2)),beat*.46,hv(e%2?78:98),{rel:.08,choke:"eb"});
+      var ov=stack(ch.pcs,53,76,st.oprev);st.oprev=centre(ov);var hold=beat*4>2.9?2:4;
+      for(var h=0;h<4;h+=hold)ov.concat([near(ch.root,41,52,46)]).forEach(function(n){voice(bus,"organ",n,T(h),beat*hold*.98,72,{atk:.012,rel:.12})});
+      var K=36,S=38,HH=42,CR=49;
+      if(first)voice(bus,"kit",CR,T(0),0,100);
+      [[0,K,110],[2,K,100],[2.5,K,84],[1,S,104],[3,S,104]].forEach(function(x){voice(bus,"kit",x[1],hum(T(x[0])),0,hv(x[2]))});
+      for(e=0;e<8;e++)if(!(first&&e===0))voice(bus,"kit",HH,hum(T(e/2)),0,hv(e%2?58:82));
+      if(last&&d.n>1){[[3,S,80],[3.25,S,70],[3.5,50,92],[3.75,45,96]].forEach(function(x){voice(bus,"kit",x[1],hum(T(x[0])),0,hv(x[2]))})}
+    }
+    st.marks.push({t:t0,mk:d.mk})}
+  /* ---- custom band: pool of instruments with real samples, each with a role ---- */
+  /* [id, source, group, role, lo, hi, en, tr]; source "mk:<GM file>" = MusyngKite render, "kit:<GM drum note set>" = Fluid R3 kit */
+  var POOL=[
+    ["violin","mk:violin","str","line",55,88,"Violin","Keman"],["viola","mk:viola","str","line",48,79,"Viola","Viyola"],["cello","mk:cello","str","arp",36,67,"Cello","Çello"],
+    ["contrabass","mk:contrabass","str","bass",28,50,"Contrabass (bowed)","Kontrbas (yaylı)"],["dbass","dbass","str","bass",28,45,"Double bass (pizzicato)","Kontrbas (pizzicato)"],
+    ["strings","mk:string_ensemble_1","str","pad",43,81,"String section","Yaylılar grubu"],["tremstr","mk:tremolo_strings","str","pad",48,81,"Tremolo strings","Tremolo yaylılar"],
+    ["pizz","mk:pizzicato_strings","str","arp",57,84,"Pizzicato strings","Pizzicato yaylılar"],["harp","mk:orchestral_harp","str","arp",43,88,"Harp","Arp"],["fiddle","mk:fiddle","str","line",55,86,"Fiddle","Fiddle (halk kemanı)"],
+    ["piccolo","mk:piccolo","ww","line",74,98,"Piccolo","Pikolo"],["flute","mk:flute","ww","line",60,91,"Flute","Flüt"],["oboe","mk:oboe","ww","line",58,86,"Oboe","Obua"],
+    ["ehorn","mk:english_horn","ww","line",52,79,"English horn","İngiliz kornosu"],["clarinet","mk:clarinet","ww","line",50,84,"Clarinet","Klarnet"],["bassoon","mk:bassoon","ww","bass",34,58,"Bassoon","Fagot"],
+    ["recorder","mk:recorder","ww","line",65,91,"Recorder","Blok flüt"],["panflute","mk:pan_flute","ww","line",60,88,"Pan flute","Pan flüt"],["shakuhachi","mk:shakuhachi","ww","line",55,84,"Shakuhachi","Şakuhaçi"],
+    ["ocarina","mk:ocarina","ww","line",60,84,"Ocarina","Okarina"],["shanai","mk:shanai","ww","line",60,84,"Shehnai","Şehnai"],
+    ["ssax","mk:soprano_sax","ww","line",56,84,"Soprano sax","Soprano saksafon"],["asax","mk:alto_sax","ww","line",49,79,"Alto sax","Alto saksafon"],["tsax","mk:tenor_sax","ww","line",44,74,"Tenor sax","Tenor saksafon"],["bsax","mk:baritone_sax","ww","bass",36,55,"Baritone sax","Bariton saksafon"],
+    ["harmonica","mk:harmonica","ww","pad",60,84,"Harmonica","Mızıka"],["accordion","mk:accordion","ww","pad",53,81,"Accordion","Akordeon"],
+    ["trumpet","mk:trumpet","br","line",55,82,"Trumpet","Trompet"],["mtrumpet","mk:muted_trumpet","br","line",55,80,"Muted trumpet","Sürdinli trompet"],["trombone","mk:trombone","br","line",40,70,"Trombone","Trombon"],
+    ["horn","mk:french_horn","br","line",41,74,"French horn","Korno"],["tuba","mk:tuba","br","bass",28,50,"Tuba","Tuba"],["brass","mk:brass_section","br","pad",48,79,"Brass section","Bakır üflemeliler grubu"],
+    ["piano","mk:acoustic_grand_piano","key","comp",48,79,"Grand piano","Kuyruklu piyano"],["ep1","mk:electric_piano_1","key","comp",48,79,"Electric piano (Rhodes type)","Elektrik piyano (Rhodes tipi)"],["ep2","mk:electric_piano_2","key","comp",52,81,"Electric piano (FM type)","Elektrik piyano (FM tipi)"],
+    ["harpsichord","mk:harpsichord","key","arp",48,84,"Harpsichord","Klavsen"],["clav","mk:clavinet","key","comp",48,79,"Clavinet","Clavinet"],["celesta","mk:celesta","key","arp",60,91,"Celesta","Çelesta"],
+    ["organ","mk:drawbar_organ","key","pad",48,79,"Hammond organ","Hammond org"],["church","mk:church_organ","key","pad",43,79,"Church organ","Kilise orgu"],
+    ["vibes","mk:vibraphone","mal","arp",53,86,"Vibraphone","Vibrafon"],["marimba","mk:marimba","mal","arp",45,86,"Marimba","Marimba"],["xylo","mk:xylophone","mal","arp",65,96,"Xylophone","Ksilofon"],
+    ["glock","mk:glockenspiel","mal","arp",79,103,"Glockenspiel","Glockenspiel"],["musicbox","mk:music_box","mal","arp",60,91,"Music box","Müzik kutusu"],
+    ["kalimba","mk:kalimba","mal","arp",60,86,"Kalimba","Kalimba"],["steeldrum","mk:steel_drums","mal","arp",60,86,"Steel drums","Çelik davul"],["dulcimer","mk:dulcimer","mal","arp",50,84,"Hammered dulcimer","Santur tipi dulcimer"],
+    ["steel","mk:acoustic_guitar_steel","plk","strum",40,84,"Steel-string guitar","Çelik telli gitar"],["nylon","mk:acoustic_guitar_nylon","plk","pick",40,84,"Nylon-string guitar","Naylon telli gitar"],
+    ["jazzgtr","mk:electric_guitar_jazz","plk","jazz",40,79,"Jazz guitar","Caz gitar"],["cleangtr","mk:electric_guitar_clean","plk","pick",40,84,"Clean electric guitar","Temiz elektro gitar"],
+    ["uke","uke","plk","uke",60,81,"Ukulele","Ukulele"],["banjo","mk:banjo","plk","arp",50,81,"Banjo","Banjo"],["sitar","mk:sitar","plk","arp",48,81,"Sitar","Sitar"],["koto","mk:koto","plk","arp",55,86,"Koto","Koto"],["shamisen","mk:shamisen","plk","arp",52,81,"Shamisen","Şamisen"],
+    ["choir","mk:choir_aahs","voc","pad",56,79,"Choir (aah)","Koro (aa)"],["oohs","mk:voice_oohs","voc","pad",48,77,"Voices (ooh)","Sesler (uu)"],["warmpad","mk:pad_2_warm","voc","pad",48,81,"Warm synth pad","Sıcak synth pad"],
+    ["ebass","mk:electric_bass_finger","bas","bass",28,45,"Electric bass (finger)","Bas gitar (parmak)"],["fretless","mk:fretless_bass","bas","bass",28,45,"Fretless bass","Perdesiz bas"],["slap","mk:slap_bass_1","bas","bass",28,45,"Slap bass","Slap bas"],
+    ["timpani","mk:timpani","per","bass",40,55,"Timpani","Timpani"],
+    ["drums","kit:drums","per","perc",0,0,"Drum kit","Davul seti"],["cajon","cajon","per","perc",0,0,"Cajon","Cajon"],["tamb","tamb","per","perc",0,0,"Tambourine","Tef"],
+    ["congas","kit:congas","per","perc",0,0,"Congas","Konga"],["bongos","kit:bongos","per","perc",0,0,"Bongos","Bongo"],["maracas","kit:maracas","per","perc",0,0,"Maracas","Marakas"],
+    ["cowbell","kit:cowbell","per","perc",0,0,"Cowbell","İnek çanı"],["triangle","kit:triangle","per","perc",0,0,"Triangle","Üçgen"],["claves","kit:claves","per","perc",0,0,"Claves (son clave)","Klave (son klave)"]
+  ];
+  var PG={str:["Strings","Yaylılar"],ww:["Woodwinds and free reeds","Ağaç üflemeliler ve serbest kamışlılar"],br:["Brass","Bakır üflemeliler"],key:["Keyboards","Klavyeliler"],mal:["Mallets and bells","Tokmaklılar ve çanlar"],plk:["Plucked","Telli (mızraplı)"],voc:["Voices and pads","Sesler ve pad"],bas:["Bass","Bas"],per:["Percussion","Vurmalılar"]};
+  var PBY={};POOL.forEach(function(x){PBY[x[0]]=x});
+  var csel=["harp","strings","flute","horn","dbass","congas","maracas"];
+  try{var cs=JSON.parse(localStorage.getItem("alf-bt-custom")||"null");if(cs&&cs.length)csel=cs.filter(function(id){return PBY[id]})}catch(e){}
+  function custSrc(id){var x=PBY[id],s=x[1];if(s.indexOf("mk:")===0){var k="c_"+id;if(!SRC[k])SRC[k]={t:"mjs",url:GL+"MusyngKite/"+s.slice(3)+"-mp3.js",lo:Math.max(21,x[4]-2),hi:Math.min(108,x[5]+2)};return k}
+    if(s.indexOf("kit:")===0)return "kit";return s}
+  function custBand(){var parts=[],mix={},src={},role={},n=csel.length;
+    csel.forEach(function(id,j){var p="c_"+id,x=PBY[id];parts.push(p);src[p]=custSrc(id);role[p]=x[3];
+      var lvl={bass:.9,pad:.3,arp:.42,line:.42,comp:.38,strum:.45,pick:.45,jazz:.42,uke:.5,perc:1}[x[3]];if(id==="dbass")lvl=1.1;if(id==="tamb")lvl=.32;if(id==="drums")lvl=1.15;if(id==="cajon")lvl=.9;
+      var pan=x[3]==="bass"||id==="drums"?0:(n>1?((j%2?1:-1)*(.2+.5*((j>>1)%3)/2)):0);mix[p]=[lvl,pan]});
+    return {parts:parts,mix:mix,src:src,role:role,name:["Custom","Kendi grubun"]}}
+  function custBar(b,d,t0,ch,T,beat,first,last,bus,bassPc){var B=st.B;
+    B.parts.forEach(function(p){var x=PBY[p.slice(2)],r=B.role[p],lo=x[4],hi=x[5],id=x[0];
+      if(r==="bass"){var b1=near(bassPc,lo,lo+11,lo+5),b2=ch.bass!==null?b1:near(ch.fifth!==null?ch.fifth:ch.root,lo,Math.min(hi,lo+16),b1+5);
+        voice(bus,p,b1,hum(T(0)),beat*1.8,hv(id==="timpani"?92:96),{rel:.15,atk:id==="bassoon"||id==="bsax"||id==="tuba"||id==="contrabass"?.03:.004});voice(bus,p,b2,hum(T(2)),beat*1.8,hv(88),{rel:.15})}
+      else if(r==="pad"){var lo2=Math.max(lo,48),pv=stack(ch.pcs,lo2,Math.min(hi,lo2+24),st.cprev[p]);st.cprev[p]=centre(pv);var hold=beat*4>2.9?2:4;
+        for(var h=0;h<4;h+=hold)pv.forEach(function(n){voice(bus,p,n,T(h),beat*hold*.98,70,{atk:.08,rel:.3})})}
+      else if(r==="comp"){var cv=stack(ch.pcs,lo,hi,st.cprev[p]);st.cprev[p]=centre(cv);[0,2].forEach(function(q){cv.forEach(function(n,j){voice(bus,p,n,hum(T(q))+j*.005,beat*1.9,hv(q?50:58),{rel:.3})})})}
+      else if(r==="arp"){var a0=near(ch.bass!==null?ch.root:ch.root,Math.max(lo,lo),lo+11,lo+6),ar=[a0],cu=a0;while(ar.length<5&&cu<hi){cu++;if(ch.pcs.indexOf(cu%12)>=0)ar.push(cu)}
+        var seq=ar.length>=4?[0,1,2,3,ar.length-1,3,2,1]:[0,1,2,1,0,1,2,1];seq.forEach(function(k,j){k=Math.min(k,ar.length-1);voice(bus,p,ar[k],hum(T(j/2)),beat*.9,hv(j%2?54:68),{rel:.3})})}
+      else if(r==="line"){/* guide-tone line: 3rd or 7th first, voice-led */var prev=st.cprev[p]||Math.round((lo+hi)/2),cand=[];
+        for(var n=lo;n<=hi;n++)if(ch.pcs.indexOf(n%12)>=0)cand.push(n);
+        function pick(pr,avoid){var best=null,bs=1e9;cand.forEach(function(n){var iv=((n-ch.root)%12+12)%12,gd=(iv===3||iv===4||iv===10||iv===11)?0:1.5,sc=Math.abs(n-pr)+gd+(n===avoid?3:0);if(sc<bs){bs=sc;best=n}});return best}
+        var n1=pick(prev,null),n2=pick(n1,n1);if(n1===null)return;st.cprev[p]=n2;
+        voice(bus,p,n1,hum(T(0)),beat*1.95,hv(70),{atk:.05,rel:.2});voice(bus,p,n2,hum(T(2)),beat*1.95,hv(64),{atk:.05,rel:.2})}
+      else if(r==="strum"||r==="pick"||r==="jazz"){var sh=shape("gtr",ch,r==="pick"?gtrMid:r==="jazz"?gtrHigh:gtrOpen)||stack(ch.pcs,52,67);
+        if(r==="strum")[[0,1],[1,1],[1.5,0],[2.5,0],[3,1],[3.5,0]].forEach(function(z){strum(bus,p,sh,hum(T(z[0])),beat*1.1,z[1]?80:60,z[1],.011,z[1]?0:4)});
+        else if(r==="jazz")[1,3].forEach(function(q){strum(bus,p,sh.slice(-4),hum(T(q)),beat*.6,hv(66),true,.008)});
+        else{var L2=sh.length,pt=[0,L2-3,L2-2,L2-1,Math.min(1,L2-1),L2-2,L2-3,L2-2];pt.forEach(function(k,j){k=Math.max(0,Math.min(L2-1,k));voice(bus,p,sh[k],hum(T(j/2)),beat*(j%4===0?2:1.2),hv(j%4===0?70:56),{choke:p+"|"+k})})}}
+      else if(r==="uke"){var su=shape("uke",ch,function(v){return v[0]})||stack(ch.pcs,60,76);[0,2].forEach(function(q){strum(bus,p,su,hum(T(q)),beat*.9,hv(66),true,.012)});[1,3].forEach(function(q){voice(bus,p,48,hum(T(q)),0,hv(90))})}
+      else if(r==="perc"){var P=null;
+        if(id==="drums"){if(first)voice(bus,p,49,T(0),0,96);P=[[0,36,108],[2,36,98],[2.5,36,80],[1,38,100],[3,38,100]];for(var e=0;e<8;e++)if(!(first&&e===0))voice(bus,p,42,hum(T(e/2)),0,hv(e%2?56:80));if(last&&d.n>1)P=P.concat([[3.5,38,78],[3.75,38,88]])}
+        else if(id==="cajon")P=[[0,62,100],[1,60,96],[1.75,60,40],[2,62,92],[2.5,61,58],[3,60,100],[3.75,60,38]];
+        else if(id==="tamb")P=[[.5,60,40],[1,60,96],[1.5,60,40],[2.5,60,40],[3,60,96],[3.5,60,40]];
+        else if(id==="congas")P=[[0,62,70],[.5,62,52],[1,63,92],[1.5,64,80],[2,62,70],[2.5,62,52],[3,63,92],[3.5,64,80]];
+        else if(id==="bongos")P=[[0,60,92],[.5,60,58],[1,61,80],[1.5,60,58],[2,60,92],[2.5,60,58],[3,61,80],[3.5,60,58]];
+        else if(id==="maracas"){P=[];for(var s=0;s<16;s++)P.push([s/4,70,s%2?44:66])}
+        else if(id==="cowbell")P=[[0,56,90],[1,56,70],[2,56,84],[3,56,70]];
+        else if(id==="triangle")P=[[0,81,80],[1,80,54],[2,81,72],[3,80,54]];
+        else if(id==="claves")P=b%2?[[1,75,90],[2,75,90]]:[[0,75,90],[1.5,75,90],[3,75,90]];
+        (P||[]).forEach(function(z){voice(bus,p,z[1],hum(T(z[0])),0,hv(z[2]))})}
+    })}
+  var picker=null;
+  function pickerHtml(){var h='<div class="btpk-in"><div class="btpk-h"><b>'+L("Custom band","Kendi grubun")+'</b> <span class="meta btpk-n"></span><button class="btpk-x" aria-label="'+L("Close","Kapat")+'">×</button></div><p class="meta">'+L("Tick any instruments. Each plays a part that suits it: a bass line, sustained chords, arpeggios, strums, a guide-tone counter-line or a groove. Every instrument is a recorded sample set, 1.6 to 3 MB, downloaded the first time it plays. Changes restart the Custom band if it is playing.","İstediğin enstrümanları işaretle. Her biri kendine uygun bir partisyon çalar: bas yürüyüşü, uzun akorlar, arpej, tarama, akor tonlarından bir karşı ezgi ya da ritim. Her enstrüman kayıtlı bir örnek setidir, 1,6 ile 3 MB arası, ilk çaldığında indirilir. Kendi grubun çalıyorsa değişiklikler onu baştan başlatır.")+'</p>';
+    Object.keys(PG).forEach(function(g){h+='<fieldset><legend>'+esc(PG[g][LANG==="tr"?1:0])+'</legend>'+POOL.filter(function(x){return x[2]===g}).map(function(x){return '<label><input type="checkbox" value="'+x[0]+'"'+(csel.indexOf(x[0])>=0?" checked":"")+'> '+esc(x[LANG==="tr"?7:6])+'</label>'}).join("")+'</fieldset>'});
+    return h+'<div class="btpk-f"><button class="btpk-clear">'+L("Clear all","Hepsini kaldır")+'</button></div></div>'}
+  function pickerCount(){var n=picker.querySelector(".btpk-n");if(n)n.textContent=L(csel.length+" selected",csel.length+" seçili")}
+  function openPicker(){if(!picker){picker=document.createElement("div");picker.className="btpk";document.body.appendChild(picker);
+      picker.addEventListener("change",function(e){var c=e.target;if(c.type!=="checkbox")return;csel=[].map.call(picker.querySelectorAll("input:checked"),function(x){return x.value});saveSel();pickerCount();custChanged()});
+      picker.addEventListener("click",function(e){if(e.target.closest(".btpk-x")||e.target===picker)picker.hidden=true;else if(e.target.closest(".btpk-clear")){csel=[];[].forEach.call(picker.querySelectorAll("input"),function(x){x.checked=false});saveSel();pickerCount();custChanged()}});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&picker&&!picker.hidden)picker.hidden=true})}
+    picker.innerHTML=pickerHtml();pickerCount();picker.hidden=false;var f=picker.querySelector("input");if(f)f.focus()}
+  function saveSel(){try{localStorage.setItem("alf-bt-custom",JSON.stringify(csel))}catch(e){}}
+  var restartT=null;function custChanged(){if(st&&st.band==="cu"){var pi=st.pi;clearTimeout(restartT);restartT=setTimeout(function(){if(st&&st.band==="cu"){stop();play(pi,"cu")}},600)}}
+  /* ---- song builder ---- */
+  var SECS=[["","no label","etiketsiz"],["Intro","intro","giriş"],["Verse","verse","kıta"],["Pre-Chorus","pre-chorus","nakarat öncesi"],["Chorus","chorus","nakarat"],["Post-Chorus","post-chorus","nakarat sonrası"],
+    ["Refrain","refrain","refren"],["Hook","hook","hook"],["Bridge","bridge","köprü"],["Middle 8","middle 8","middle 8 (orta bölüm)"],["Solo","solo","solo"],["Interlude","interlude","ara bölüm"],["Instrumental","instrumental","enstrümantal"],
+    ["Breakdown","breakdown","breakdown (sadeleşme)"],["Build-up","build-up","yükseliş"],["Drop","drop","drop"],["Vamp","vamp","vamp (bekleme döngüsü)"],["Tag","tag","tag (son tekrar)"],["Coda","coda","koda"],["Outro","outro","çıkış"]];
+  var SONG={key:0,blocks:[]};
+  function pid(p){return p.m+"|"+p.rn+"|"+p.n[0]}
+  var PID={};PROGS.forEach(function(p,pi){PID[pid(p)]=pi});
+  var songLost=0;
+  try{var sv=JSON.parse(localStorage.getItem("alf-song")||"null");if(sv&&sv.blocks){SONG.key=(+sv.key||0)%12;sv.blocks.forEach(function(b){var pi=PID[b.id];if(pi===undefined){songLost++;return}SONG.blocks.push({pi:pi,sec:b.sec||"",rep:Math.max(1,Math.min(16,+b.rep||1)),tr:((+b.tr||0)%12+12)%12})})}}catch(e){}
+  function saveSong(){try{localStorage.setItem("alf-song",JSON.stringify({key:SONG.key,blocks:SONG.blocks.map(function(b){return {id:pid(PROGS[b.pi]),sec:b.sec,rep:b.rep,tr:b.tr}})}))}catch(e){}}
+  function blkT(b){return SONG.key+b.tr}
+  function songBars(){var out=[];SONG.blocks.forEach(function(b,bi){var p=PROGS[b.pi],n=p.rn.split(/\s+/).length,tonic=tonicOf(p.m,blkT(b)),sw=groups().blues.indexOf(b.pi)>=0;
+      for(var r=0;r<b.rep;r++)for(var i=0;i<n;i++)out.push({p:p,i:i,n:n,tonic:tonic,swing:sw,first:i===0,last:i===n-1,mk:{blk:bi,i:i}})});return out}
+  function chName(p,tok,t){var r=parseRN(tok);if(!r)return tok;return spellDeg(p.m,r.idx,r.semi,t)+r.disp+(r.bass!==null?"/"+spellDeg(p.m,r.bassIdx,r.bass,t):"")}
+  function rnPretty(s){return s.replace(/b(?=[IViv1-7])/g,"♭").replace(/#(?=[IViv1-9])/g,"♯")}
+  var songEl=null;
+  function drawSong(force){songEl=songEl||document.getElementById("songb");if(!songEl)return;if(!force&&songEl.contains(document.activeElement))return;
+    var G=groups(),bars=songBars().length;
+    var h='<h3>'+L("Build your own song's chord progression","Kendi şarkının akor yürüyüşünü oluştur")+'</h3><p class="meta">'+L("Chain any progressions from the cards above, as many as you like. Label each block with a song section, or leave the labels off and let the song run free. Major cards play in the song key, minor cards in its relative minor; give a block its own transposition to change key. Use “+ Song” on any card, or the menu below. The song is saved in this browser.","Yukarıdaki kartlardan istediğin kadar yürüyüşü art arda ekle. Her bloğa bir şarkı bölümü etiketi ver ya da etiketsiz bırakıp serbest ilerle. Majör kartlar şarkının tonunda, minör kartlar onun ilgili minöründe çalar; ton değiştirmek için bir bloğa ayrı transpoze ver. Herhangi bir karttaki “+ Şarkı” düğmesini ya da aşağıdaki menüyü kullan. Şarkı bu tarayıcıda saklanır.")+'</p>';
+    if(songLost)h+='<p class="meta">'+L(songLost+" saved block(s) point to progressions no longer on the site and were left out.",songLost+" kayıtlı blok artık sitede olmayan yürüyüşlere işaret ediyordu, çıkarıldı.")+'</p>';
+    h+='<div class="sgctl"><label class="btl">'+L("Song key","Şarkının tonu")+' <select class="sgkey">';
+    for(var k=0;k<12;k++){var tM=TONIC.M[k],tm=TONIC.m[(k+9)%12];if(ps.flat){if(tM.indexOf("♯")>0)tM=FLAT[k];if(tm.indexOf("♯")>0)tm=FLAT[(k+9)%12]}else if(tM.indexOf("♯")>0&&tm.indexOf("♭")>0)tm=SHARP[(k+9)%12];h+='<option value="'+k+'"'+(k===SONG.key?" selected":"")+'>'+esc(SN(tM)+L(" major"," majör")+" · "+SN(tm)+L(" minor"," minör"))+'</option>'}
+    h+='</select></label><span class="meta">'+L(SONG.blocks.length+" blocks, "+bars+" bars",SONG.blocks.length+" blok, "+bars+" ölçü")+'</span></div>'+row("song");
+    h+='<ol class="sgblocks">'+SONG.blocks.map(function(b,bi){var p=PROGS[b.pi],t=blkT(b),toks=p.rn.split(/\s+/);
+      return '<li class="sgblk" data-bi="'+bi+'"><div class="sgtop"><select class="sgsec" aria-label="'+L("Section","Bölüm")+'">'+SECS.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===b.sec?" selected":"")+'>'+esc(LANG==="tr"?s[2]:s[1])+'</option>'}).join("")+'</select>'+
+        '<b>'+esc(p.n[LANG==="tr"?1:0])+'</b> <span class="meta">'+esc(rnPretty(p.rn))+' · '+esc(SN(tonicName(p.m,t))+(p.m==="m"?L(" minor"," minör"):L(" major"," majör")))+'</span></div>'+
+        '<div class="sgchs">'+toks.map(function(x){return '<span class="sgch">'+esc(chName(p,x,t))+'</span>'}).join("")+'</div>'+
+        '<div class="sgops seg"><label class="btl">×<select class="sgrep" aria-label="'+L("Repeats","Tekrar")+'">'+[1,2,3,4,5,6,7,8,12,16].map(function(r){return '<option'+(r===b.rep?" selected":"")+'>'+r+'</option>'}).join("")+'</select></label>'+
+        '<span class="btl">'+L("Transpose","Transpoze")+' <button data-sg="tr-" aria-label="'+L("Down a semitone","Yarım ses aşağı")+'">−</button><output>'+(b.tr?(b.tr>6?b.tr-12:"+"+b.tr):"0")+'</output><button data-sg="tr+" aria-label="'+L("Up a semitone","Yarım ses yukarı")+'">+</button></span>'+
+        '<button data-sg="up" aria-label="'+L("Move up","Yukarı taşı")+'"'+(bi?'':' disabled')+'>↑</button><button data-sg="down" aria-label="'+L("Move down","Aşağı taşı")+'"'+(bi<SONG.blocks.length-1?'':' disabled')+'>↓</button><button data-sg="dup" title="'+L("Duplicate","Çoğalt")+'">⧉</button><button data-sg="del" title="'+L("Remove","Kaldır")+'">✕</button></div></li>'}).join("")+'</ol>';
+    if(!SONG.blocks.length)h+='<p class="meta empty">'+L("No blocks yet.","Henüz blok yok.")+'</p>';
+    h+='<div class="sgadd"><select class="sgpick" aria-label="'+L("Progression to add","Eklenecek yürüyüş")+'">'+GORDER.map(function(g){return G[g].length?'<optgroup label="'+esc(GT(g))+'">'+G[g].map(function(pi){var p=PROGS[pi];return '<option value="'+pi+'">'+esc(p.n[LANG==="tr"?1:0]+" · "+rnPretty(p.rn))+'</option>'}).join("")+'</optgroup>':''}).join("")+'</select><button data-sg="add">'+L("Add","Ekle")+'</button>'+(SONG.blocks.length?'<button data-sg="clear">'+L("Clear song","Şarkıyı temizle")+'</button>':'')+'</div>';
+    songEl.innerHTML=h;if(st&&st.pi==="song")mark(null)}
+  function songEdit(){saveSong();drawSong(true)}
+  function addBlock(pi){SONG.blocks.push({pi:pi,sec:"",rep:1,tr:0});songEdit()}
+  var clearArm=0;
+  function songClick(e){var b=e.target.closest("[data-sg]");if(!b||!songEl.contains(b))return;var a=b.dataset.sg,li=b.closest(".sgblk"),bi=li?+li.dataset.bi:-1,B=SONG.blocks;
+    if(a==="add"){addBlock(+songEl.querySelector(".sgpick").value);return}
+    if(a==="clear"){if(clearArm&&Date.now()-clearArm<4000){clearArm=0;SONG.blocks=[];if(st&&st.pi==="song")stop();songEdit()}else{clearArm=Date.now();b.textContent=L("Click again to clear","Temizlemek için tekrar tıkla")}return}
+    if(bi<0)return;
+    if(a==="tr-"||a==="tr+"){B[bi].tr=((B[bi].tr+(a==="tr+"?1:-1))%12+12)%12}
+    else if(a==="up"&&bi>0){var x=B[bi];B[bi]=B[bi-1];B[bi-1]=x}
+    else if(a==="down"&&bi<B.length-1){x=B[bi];B[bi]=B[bi+1];B[bi+1]=x}
+    else if(a==="dup")B.splice(bi+1,0,{pi:B[bi].pi,sec:B[bi].sec,rep:B[bi].rep,tr:B[bi].tr});
+    else if(a==="del")B.splice(bi,1);
+    songEdit();var nb=songEl.querySelector('.sgblk[data-bi="'+(a==="up"?bi-1:a==="down"?bi+1:bi)+'"] [data-sg="'+a+'"]');if(nb&&!nb.disabled)nb.focus()}
+  function songChange(e){var t=e.target;if(t.classList.contains("sgkey")){SONG.key=+t.value;songEdit();return}var li=t.closest(".sgblk");if(!li)return;var bi=+li.dataset.bi;
+    if(t.classList.contains("sgsec"))SONG.blocks[bi].sec=t.value;else if(t.classList.contains("sgrep"))SONG.blocks[bi].rep=+t.value;else return;saveSong();if(t.classList.contains("sgrep"))drawSong(true)}
+  function tick(){if(!st)return;var now=ctx.currentTime;
+    while(st.next<now+.25){var L1=seqLen();if(!L1||(!st.loop&&st.bar>0&&st.bar%L1===0)){finish();return}
+      bar(st.bar,seqAt(st.bar),st.next);st.next+=4*60/st.bpm;st.bar++}
+    while(st.marks.length&&st.marks[0].t<=now+.02){mark(st.marks.shift().mk)}}
+  function finish(){var s=st;s.ending=true;clearInterval(s.timer);s.timer=setInterval(function(){
+      while(s.marks.length&&s.marks[0].t<=ctx.currentTime+.02)mark(s.marks.shift().mk);
+      if(ctx.currentTime>s.next+1.5){stop()}},50)}
+  function mark(mk){[].forEach.call(document.querySelectorAll(".btnow"),function(c){c.classList.remove("btnow")});if(!st||!mk)return;
+    if(st.pi==="song"){var li=document.querySelectorAll("#songb .sgblk")[mk.blk];if(li){li.classList.add("btnow");var ch=li.querySelectorAll(".sgch")[mk.i];if(ch)ch.classList.add("btnow")}return}
+    var art=plist.querySelector('.prog[data-pi="'+st.pi+'"]');if(!art)return;var cells=art.querySelector(":scope > .cells");if(cells&&cells.children[mk.i])cells.children[mk.i].classList.add("btnow")}
+  function stop(){if(!st)return;var s=st;st=null;clearInterval(s.timer);var t=ctx.currentTime;s.master.gain.setTargetAtTime(0,t,.05);setTimeout(function(){s.master.disconnect()},600);mark(null);sync()}
+  function msg(pi,txt){var r=document.querySelector('.btrow[data-pi="'+pi+'"] .btmsg');if(r)r.textContent=txt||""}
+  function play(pi,band){initCtx();if(ctx.state==="suspended")ctx.resume();
+    if(st&&st.pi===pi&&st.band===band){stop();return}stop();
+    var B=band==="cu"?custBand():BANDS[band],tok={},fails=[];if(!B.parts.length){openPicker();return}if(pi==="song"&&!SONG.blocks.length){msg(pi,L("Add some blocks first.","Önce birkaç blok ekle."));return}BT.loading={pi:pi,band:band,tok:tok};sync();
+    Promise.all(B.parts.map(function(id){return load(B.src?B.src[id]:id).then(function(x){return [id,x]},function(e){fails.push(id);return [id,null]})})).then(function(res){
+      if(!BT.loading||BT.loading.tok!==tok)return;BT.loading=null;
+      var inst={};res.forEach(function(x){if(x[1])inst[x[0]]=x[1]});
+      if(fails.length===B.parts.length){sync();msg(pi,L("Could not load the sounds. Check the connection and try again.","Sesler yüklenemedi. Bağlantıyı kontrol edip tekrar dene."));return}
+      var master=ctx.createGain();master.gain.value=1;master.connect(out);master.connect(out.rev);var bus={};
+      B.parts.forEach(function(id){var inp=ctx.createGain(),tail=inp,lvl=ctx.createGain();lvl.gain.value=B.mix[id][0];
+        if(B.fx&&B.fx[id]==="drive"){inp.gain.value=2.5;var ws=ctx.createWaveShaper(),cv2=new Float32Array(1024);for(var k=0;k<1024;k++){var x=k/511.5-1;cv2[k]=Math.tanh(2.5*x)/Math.tanh(2.5)}ws.curve=cv2;ws.oversample="2x";var lpf=ctx.createBiquadFilter();lpf.type="lowpass";lpf.frequency.value=4500;inp.connect(ws);ws.connect(lpf);tail=lpf;lvl.gain.value=B.mix[id][0]*.5}
+        tail.connect(lvl);var pn=ctx.createStereoPanner?ctx.createStereoPanner():null;if(pn){pn.pan.value=B.mix[id][1];lvl.connect(pn);pn.connect(master)}else lvl.connect(master);bus[id]=inp});
+      st={pi:pi,band:band,B:B,cprev:{},inst:inst,bus:bus,master:master,bar:0,loop:loop,bpm:bpm,next:ctx.currentTime+.12,choke:{},marks:[],pprev:null,oprev:null,kprev:null};
+      st.timer=setInterval(tick,25);tick();sync();
+      msg(pi,fails.length?L("Not loaded: ","Yüklenemedi: ")+fails.map(pname).join(", "):"");
+    })}
+  function pname(id){if(PNAME[id])return PNAME[id][LANG==="tr"?1:0];var x=PBY[id.slice(2)];return x?x[LANG==="tr"?7:6]:id}
+  function row(pi){var on=st&&st.pi===pi,ld=BT.loading&&BT.loading.pi===pi;
+    function btn(band){var a=!!(on&&st.band===band),l=ld&&BT.loading.band===band,nm=BANDS[band].name[LANG==="tr"?1:0];
+      return '<button class="btplay" data-band="'+band+'" aria-pressed="'+a+'" title="'+esc(BANDS[band].parts.map(function(id){return PNAME[id][LANG==="tr"?1:0]}).join(", "))+'">'+(a?"■ ":l?"… ":"▶ ")+nm+'</button>'}
+    return '<div class="btrow seg" data-pi="'+pi+'">'+Object.keys(BANDS).map(btn).join("")+(function(){var a=!!(on&&st.band==="cu"),l=ld&&BT.loading.band==="cu";return '<button class="btplay" data-band="cu" aria-pressed="'+a+'" title="'+esc(csel.map(function(id){return PBY[id][LANG==="tr"?7:6]}).join(", ")||L("Choose instruments first","Önce enstrüman seç"))+'">'+(a?"■ ":l?"… ":"▶ ")+L("Custom","Kendi grubun")+'</button><button class="btpick" title="'+L("Choose the custom band's instruments","Kendi grubunun enstrümanlarını seç")+'">'+L("Choose…","Seç…")+'</button>'})()+'<label class="btl"><input type="checkbox" class="btloop"'+(loop?" checked":"")+'> '+L("Loop","Döngü")+'</label><label class="btl">♩=<input type="range" class="bttempo" min="40" max="200" step="1" value="'+bpm+'" aria-label="'+L("Tempo","Tempo")+'"><output>'+bpm+'</output></label>'+(pi==="song"?'':'<button class="btadd" title="'+L("Add this progression to your song at the bottom of the page","Bu yürüyüşü sayfanın altındaki şarkına ekle")+'">+ '+L("Song","Şarkı")+'</button><span class="btl meta">'+L("Key: use the key menu above","Ton: yukarıdaki ton menüsü")+'</span>')+'<span class="btmsg meta"></span></div>'}
+  function sync(){[].forEach.call(document.querySelectorAll(".btrow"),function(r){var pi=r.dataset.pi==="song"?"song":+r.dataset.pi,tmp=document.createElement("div");tmp.innerHTML=row(pi);var m=r.querySelector(".btmsg").textContent;r.parentNode.replaceChild(tmp.firstChild,r);var nr=document.querySelector('.btrow[data-pi="'+pi+'"] .btmsg');if(nr)nr.textContent=m})}
+  function rowPi(el){var v=el.closest(".btrow").dataset.pi;return v==="song"?"song":+v}
+  function onClick(e){if(e.target.closest(".btpick")){openPicker();return}var a=e.target.closest(".btadd");if(a){var pi=rowPi(a);addBlock(pi);msg(pi,L("Added to your song ("+SONG.blocks.length+" blocks)","Şarkına eklendi ("+SONG.blocks.length+" blok)"));return}var b=e.target.closest(".btplay");if(!b)return;play(rowPi(b),b.dataset.band)}
+  function onInput(e){if(!e.target.classList.contains("bttempo"))return;bpm=+e.target.value;e.target.nextElementSibling.textContent=bpm;if(st)st.bpm=bpm;
+    [].forEach.call(document.querySelectorAll(".bttempo"),function(x){if(x!==e.target){x.value=bpm;x.nextElementSibling.textContent=bpm}});try{localStorage.setItem("alf-bt-bpm",bpm)}catch(x){}}
+  function onChange(e){if(!e.target.classList.contains("btloop"))return;loop=e.target.checked;if(st)st.loop=loop;
+    [].forEach.call(document.querySelectorAll(".btloop"),function(x){x.checked=loop});try{localStorage.setItem("alf-bt-loop",loop?"1":"0")}catch(x){}}
+
+  /* offline render for testing: returns per-bar, per-part pitch-class energy */
+  function render(pi,band,opts){opts=opts||{};if(opts.sel)csel=opts.sel;var B=band==="cu"?custBand():BANDS[band],n=pi==="song"?songBars().length:PROGS[pi].rn.split(/\s+/).length,bars=opts.bars||n,sr=opts.sr||16000,bp=opts.bpm||120,barS=240/bp;
+    if(!ctx)initCtx();var saveCtx=ctx,saveSt=st;
+    return Promise.all(B.parts.map(function(id){return opts.log?[id,{t:"mjs",bufs:{}}]:load(B.src?B.src[id]:id).then(function(x){return [id,x]})})).then(function(res){
+      if(opts.log){var inst0={};res.forEach(function(x){inst0[x[0]]=x[1]});ctx={currentTime:0};st={pi:pi,band:band,B:B,cprev:{},inst:inst0,bus:{},bpm:bp,choke:{},marks:[],pprev:null,oprev:null,kprev:null,log:[]};
+        for(var b0=0;b0<bars;b0++)bar(b0,seqAt(b0),.05+b0*barS);var lg=st.log;ctx=saveCtx;st=saveSt;return {__log:lg}}
+      var parts=opts.parts||B.parts.filter(function(id){return ["kit","cajon","tamb"].indexOf(id)<0&&!(B.role&&B.role[id]==="perc")});
+      return parts.reduce(function(acc,part){return acc.then(function(outp){
+        var oc=new OfflineAudioContext(1,Math.ceil(sr*(bars*barS+1)),sr),inst={};res.forEach(function(x){inst[x[0]]=x[1]});
+        var bus={};B.parts.forEach(function(id){var g=oc.createGain();g.gain.value=id===part?1:0;g.connect(oc.destination);bus[id]=g});
+        ctx=oc;st={pi:pi,band:band,B:B,cprev:{},inst:inst,bus:bus,bpm:bp,choke:{},marks:[],pprev:null,oprev:null,kprev:null};
+        if(opts.log)st.log=[];for(var b=0;b<bars;b++)bar(b,seqAt(b),.05+b*barS);if(opts.log){var lg=st.log;st=saveSt;ctx=saveCtx;outp.__log=lg;return outp}
+        ctx=saveCtx;var p=oc.startRendering();ctx=saveCtx;st=saveSt;
+        return p.then(function(buf){var d=buf.getChannelData(0),rows=[];
+          for(var b=0;b<bars;b++){var a=Math.floor((.05+b*barS+.45)*sr),z=Math.floor((.05+(b+1)*barS-.02)*sr),e=new Array(12).fill(0);
+            for(var m=28;m<=93;m++){var fq=440*Math.pow(2,(m-69)/12),w=2*Math.cos(2*Math.PI*fq/sr),s1=0,s2=0;for(var i=a;i<z;i++){var s0=d[i]+w*s1-s2;s2=s1;s1=s0}e[m%12]+=s1*s1+s2*s2-w*s1*s2}
+            rows.push(e)}
+          outp[part]=rows;return outp})})},Promise.resolve({}))}).then(function(r){ctx=saveCtx;st=saveSt;return r})}
+  plist.addEventListener("click",onClick);plist.addEventListener("input",onInput);plist.addEventListener("change",onChange);
+  var BT={row:row,sync:sync,stop:stop,loading:null,_chordAt:chordAt,_state:function(){return st},_ctx:function(){return ctx},_load:load,_SRC:SRC,_render:render,drawSong:drawSong,_song:function(){return SONG},_BANDS:BANDS,_POOL:POOL,_env:function(){return {PROGS:PROGS,ps:ps,tonicOf:tonicOf,progT:progT}}};
+  (function(){var el=document.getElementById("songb");if(!el)return;songEl=el;el.addEventListener("click",function(e){onClick(e);songClick(e)});el.addEventListener("input",onInput);el.addEventListener("change",function(e){onChange(e);songChange(e)});drawSong(true)})();
+  return BT;
+})();
+window.__bt=BT;
+
 redrawers.push(function(){progLede();ovCount();drawFnMap();drawOverview();drawProgs()});drawFnMap();ovCount();
 progLede();drawOverview();drawProgs();
 
