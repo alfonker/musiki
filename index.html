@@ -975,7 +975,7 @@ var BT=(function(){
   };
   var BANDS={
     ac:{parts:["steelA","steelB","nylon","uke","cello","dbass","piano","cajon","tamb"],
-        mix:{steelA:[.55,-.45],steelB:[.45,.45],nylon:[.5,.2],uke:[.5,-.2],cello:[.42,-.1],dbass:[1.1,0],piano:[.38,.05],cajon:[1.4,0],tamb:[.16,.3]},
+        mix:{steelA:[.55,-.45],steelB:[.45,.45],nylon:[.85,.2],uke:[.5,-.2],cello:[.42,-.1],dbass:[1.1,0],piano:[.38,.05],cajon:[1.4,0],tamb:[.16,.3]},
         name:["Acoustic","Akustik"]},
     rk:{parts:["egtrA","egtrB","ebass","organ","kit"],
         mix:{egtrA:[.32,-.6],egtrB:[.26,.6],ebass:[.75,0],organ:[.3,.1],kit:[1.25,0]},
@@ -1076,7 +1076,7 @@ var BT=(function(){
       [[0,1,84],[1.5,0,60],[2.5,1,72],[3.5,0,58]].forEach(function(x){strum(bus,"steelB",sB,hum(T(x[0])),beat*1.4,x[2],x[1],.009,x[1]?0:3)});
       /* nylon: fingerpicked eighths */
       var L=sN.length,pat=[0,L-3,L-2,L-1,Math.min(1,L-1),L-2,L-3,L-2];
-      pat.forEach(function(k,j){k=Math.max(0,Math.min(L-1,k));voice(bus,"nylon",sN[k],hum(T(j/2)),beat*(j%4===0?2:1.2),hv(j%4===0?70:56),{choke:"nylon|"+k})});
+      pat.forEach(function(k,j){k=Math.max(0,Math.min(L-1,k));voice(bus,"nylon",sN[k],hum(T(j/2)),beat*(j%4===0?2:1.2),hv(j%4===0?84:70),{choke:"nylon|"+k})});
       /* ukulele: light down-strums on 1 and 3, muted chucks on 2 and 4 */
       [0,2].forEach(function(x){strum(bus,"uke",sU,hum(T(x)),beat*.9,hv(66),true,.012)});
       [1,3].forEach(function(x){voice(bus,"uke",48,hum(T(x)),0,hv(90))});
@@ -1170,12 +1170,12 @@ var BT=(function(){
   function bandOf(band){if(band==="cu")return custBand();var B=BANDS[band],X=xsel[band]||[];if(!X.length)return B;
     var parts=B.parts.slice(),mix={},src={},role={},fx={};B.parts.forEach(function(p){mix[p]=B.mix[p];src[p]=p});if(B.fx)Object.keys(B.fx).forEach(function(k){fx[k]=B.fx[k]});
     X.forEach(function(id,j){var p="c_"+id,x=PBY[id];parts.push(p);src[p]=custSrc(id);role[p]=x[3];
-      var lvl={power:.36,bass:.9,pad:.3,arp:.42,line:.42,comp:.38,strum:.45,pick:.45,jazz:.42,uke:.5,perc:1}[x[3]];if(id==="dbass")lvl=1.1;if(id==="tamb")lvl=.16;if(id==="drums")lvl=1.15;if(id==="cajon")lvl=1.4;
+      var lvl={power:.36,bass:.9,pad:.5,arp:.42,line:.42,comp:.38,strum:.45,pick:.7,jazz:.42,uke:.5,perc:1}[x[3]];if(id==="dbass")lvl=1.1;if(id==="tamb")lvl=.16;if(id==="drums")lvl=1.15;if(id==="cajon")lvl=1.4;
       mix[p]=[lvl*.8,x[3]==="bass"||id==="drums"?0:(j%2?.55:-.55)];if(id==="distgtr")fx[p]="amp";if(id==="odgtr")fx[p]="drive"});
     return {parts:parts,mix:mix,src:src,role:role,fx:fx,name:B.name}}
   function custBand(){var parts=[],mix={},src={},role={},n=csel.length;
     csel.forEach(function(id,j){var p="c_"+id,x=PBY[id];parts.push(p);src[p]=custSrc(id);role[p]=x[3];
-      var lvl={power:.36,bass:.9,pad:.3,arp:.42,line:.42,comp:.38,strum:.45,pick:.45,jazz:.42,uke:.5,perc:1}[x[3]];if(id==="dbass")lvl=1.1;if(id==="tamb")lvl=.16;if(id==="drums")lvl=1.15;if(id==="cajon")lvl=1.4;
+      var lvl={power:.36,bass:.9,pad:.5,arp:.42,line:.42,comp:.38,strum:.45,pick:.7,jazz:.42,uke:.5,perc:1}[x[3]];if(id==="dbass")lvl=1.1;if(id==="tamb")lvl=.16;if(id==="drums")lvl=1.15;if(id==="cajon")lvl=1.4;
       var pan=x[3]==="bass"||id==="drums"?0:(n>1?((j%2?1:-1)*(.2+.5*((j>>1)%3)/2)):0);mix[p]=[lvl,pan]});
     var fx={};if(mix.c_distgtr)fx.c_distgtr="amp";if(mix.c_odgtr)fx.c_odgtr="drive";
     return {parts:parts,mix:mix,src:src,role:role,fx:fx,name:["Custom","Kendi grubun"]}}
@@ -1196,7 +1196,7 @@ var BT=(function(){
       else if(r==="strum"||r==="pick"||r==="jazz"){var sh=shape("gtr",ch,r==="pick"?gtrMid:r==="jazz"?gtrHigh:gtrOpen)||stack(ch.pcs,52,67);
         if(r==="strum")[[0,1],[1,1],[1.5,0],[2.5,0],[3,1],[3.5,0]].forEach(function(z){strum(bus,p,sh,hum(T(z[0])),beat*1.1,z[1]?80:60,z[1],.011,z[1]?0:4)});
         else if(r==="jazz")[1,3].forEach(function(q){strum(bus,p,sh.slice(-4),hum(T(q)),beat*.6,hv(66),true,.008)});
-        else{var L2=sh.length,pt=[0,L2-3,L2-2,L2-1,Math.min(1,L2-1),L2-2,L2-3,L2-2];pt.forEach(function(k,j){k=Math.max(0,Math.min(L2-1,k));voice(bus,p,sh[k],hum(T(j/2)),beat*(j%4===0?2:1.2),hv(j%4===0?70:56),{choke:p+"|"+k})})}}
+        else{var L2=sh.length,pt=[0,L2-3,L2-2,L2-1,Math.min(1,L2-1),L2-2,L2-3,L2-2];pt.forEach(function(k,j){k=Math.max(0,Math.min(L2-1,k));voice(bus,p,sh[k],hum(T(j/2)),beat*(j%4===0?2:1.2),hv(j%4===0?84:70),{choke:p+"|"+k})})}}
       else if(r==="power"){/* palm-muted power-chord eighths: root, fifth (as the chord spells it), octave */var r0=near(ch.root,Math.max(lo,40),Math.max(lo,40)+11,45),pw=[r0,ch.fifth!==null?near(ch.fifth,r0+1,r0+12,r0+7):r0+12,r0+12];
         [0,.5,1,1.5,2,2.5,3,3.5].forEach(function(q){strum(bus,p,pw,hum(T(q)),beat*(q%1?.3:.42),hv(q%1?74:94),true,.005)})}
       else if(r==="uke"){var su=shape("uke",ch,function(v){return v[0]})||stack(ch.pcs,60,76);[0,2].forEach(function(q){strum(bus,p,su,hum(T(q)),beat*.9,hv(66),true,.012)});[1,3].forEach(function(q){voice(bus,p,48,hum(T(q)),0,hv(90))})}
@@ -1227,7 +1227,7 @@ var BT=(function(){
     picker.innerHTML=pickerHtml();pickerCount();picker.hidden=false;var f=picker.querySelector("input");if(f)f.focus()}
   /* detailed custom-band settings: a level slider per instrument (0-200% of its default level) */
   var cvol={};try{cvol=JSON.parse(localStorage.getItem("alf-bt-cvol")||"{}")||{}}catch(e){cvol={}}
-  function cv(id){var v=cvol[id];return typeof v==="number"&&v>=0&&v<=2?v:1}
+  function cv(id){var v=cvol[id];return typeof v==="number"&&v>=0&&v<=4?v:1}
   var mixer=null;
   function vkey(band,part){return band==="cu"?part.slice(2):band+":"+part}
   var mixBand="ac";
@@ -1235,7 +1235,7 @@ var BT=(function(){
     h+='<div class="seg btmixtabs">'+["ac","rk","hr","cu"].map(function(b){return '<button data-mb="'+b+'" aria-pressed="'+(b===mixBand)+'">'+esc(b==="cu"?L("Custom","Kendi grubun"):BANDS[b].name[LANG==="tr"?1:0])+'</button>'}).join("")+'</div>';
     var rows;if(mixBand==="cu"){if(!csel.length)h+='<p class="meta">'+L("No instruments chosen yet. Use Choose… first.","Henüz enstrüman seçilmedi. Önce Seç… düğmesini kullan.")+'</p>';rows=csel.map(function(id){var x=PBY[id];return [id,x[LANG==="tr"?7:6]]})}
     else rows=BANDS[mixBand].parts.map(function(p){var nm=PNAME[p][LANG==="tr"?1:0];return [mixBand+":"+p,nm.charAt(0).toLocaleUpperCase(LANG==="tr"?"tr":"en")+nm.slice(1)]}).concat(xsel[mixBand].map(function(id){var x=PBY[id];return [mixBand+":c_"+id,x[LANG==="tr"?7:6],id]}));
-    h+='<div class="btmix">'+rows.map(function(r){var p=Math.round(cv(r[0])*100);return '<label class="btmixr"><span>'+esc(r[1])+'</span><input type="range" min="0" max="200" step="5" value="'+p+'" data-id="'+esc(r[0])+'" aria-label="'+esc(r[1])+'"><output>'+p+'%</output>'+(r[2]?'<button class="btxdel" data-x="'+r[2]+'" aria-label="'+L("Remove","Kaldır")+'" title="'+L("Remove from the band","Gruptan çıkar")+'">✕</button>':'')+'</label>'}).join("")+'</div>';
+    h+='<div class="btmix">'+rows.map(function(r){var p=Math.round(cv(r[0])*100);return '<label class="btmixr"><span>'+esc(r[1])+'</span><input type="range" min="0" max="400" step="5" value="'+p+'" data-id="'+esc(r[0])+'" aria-label="'+esc(r[1])+'"><output>'+p+'%</output>'+(r[2]?'<button class="btxdel" data-x="'+r[2]+'" aria-label="'+L("Remove","Kaldır")+'" title="'+L("Remove from the band","Gruptan çıkar")+'">✕</button>':'')+'</label>'}).join("")+'</div>';
     if(mixBand!=="cu")h+='<div class="btpk-f btxadd"><label class="btl">'+L("Add an instrument","Enstrüman ekle")+' <select class="btxsel"><option value="">'+L("choose…","seç…")+'</option>'+Object.keys(PG).map(function(g){var opts=POOL.filter(function(x){return x[2]===g&&xsel[mixBand].indexOf(x[0])<0});return opts.length?'<optgroup label="'+esc(PG[g][LANG==="tr"?1:0])+'">'+opts.map(function(x){return '<option value="'+x[0]+'">'+esc(x[LANG==="tr"?7:6])+'</option>'}).join("")+'</optgroup>':''}).join("")+'</select></label><span class="meta">'+L("It plays its usual part (bass line, chords, arpeggio, counter-line or groove) on top of the band.","Grubun üstüne kendi alışılmış partisini çalar (bas yürüyüşü, akor, arpej, karşı ezgi ya da ritim).")+'</span></div>';
     h+='<div class="btpk-f"><button class="btmix-reset">'+L("Reset this band to 100%","Bu grubu %100'e döndür")+'</button></div></div>';return h}
   function applyVol(k){if(!st||!st.lvl)return;Object.keys(st.lvl).forEach(function(part){if(vkey(st.band,part)===k){var x=st.lvl[part];x[0].gain.setTargetAtTime(x[1]*cv(k),ctx.currentTime,.03)}})}
