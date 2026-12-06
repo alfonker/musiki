@@ -1480,7 +1480,7 @@ var BT=(function(){
       [[0,1.45,98],[1.5,.45,72],[2,1.9,94]].forEach(function(x){strum(bus,"dgA",hpw,hum(T(x[0])),beat*x[1],hv(x[2]),true,.006)});
       var hg=gShape("dgB",ch,gtrHigh)||stack(ch.pcs,55,72);if(!(st.gslot&&st.gslot.dgB!==undefined))hg=hg.filter(function(n){return n>=50});if(hg.length<3)hg=stack(ch.pcs,55,72);
       strum(bus,"dgB",hg,hum(T(0)),beat*3.9,hv(90),true,.012);
-      var hb=near(bassPc,28,39,33);[0,.25,.5,.75,1,2,2.25,2.5,2.75,3].forEach(function(x){voice(bus,"ebass",hb,hum(T(x)),beat*(x%1||x===0||x===2?.22:.9),hv(x%1?84:104),{rel:.06,choke:"hb"})});
+      var hb=near(bassPc,28,39,33);/* bass locks to the power-chord rhythm (1, and-of-2, 3) instead of running sixteenths (Alfon) */[[0,1.4,104],[1.5,.45,86],[2,1.9,100]].forEach(function(x){voice(bus,"ebass",hb,hum(T(x[0])),beat*x[1],hv(x[2]),{rel:.08,choke:"hb"})});
       var kv=stack(ch.pcs,64,84,st.kprev);st.kprev=kv;
       [0,2].forEach(function(x){kv.forEach(function(n,j){voice(bus,"ekeys",n,hum(T(x))+j*.004,beat*1.9,hv(80),{rel:.25})})});
       var K2=36,S2=38,RD=51,CR2=49,CH=52;
@@ -2096,7 +2096,8 @@ var BT=(function(){
     if(st.pi==="song"){var li=document.querySelectorAll("#songb .sgblk")[mk.blk];if(li){li.classList.add("btnow");var ch=li.querySelectorAll(".sgch")[mk.i];if(ch)ch.classList.add("btnow")}return}
     if(st.pi==="free"){var fc=document.querySelectorAll("#freeb .fch")[mk.i];if(fc)fc.classList.add("btnow");return}
     var art=plist.querySelector('.prog[data-pi="'+st.pi+'"]');if(!art)return;var cells=art.querySelector(":scope > .cells");if(cells&&cells.children[mk.i])cells.children[mk.i].classList.add("btnow")}
-  function stop(){if(!st)return;var s=st;st=null;setTimeout(drawMP,0);clearInterval(s.timer);var t=ctx.currentTime;s.master.gain.setTargetAtTime(0,t,.05);if(s.clickBus)s.clickBus.gain.setTargetAtTime(0,t,.02);if(s.fxb)s.fxb.gain.setTargetAtTime(0,t,.08);setTimeout(function(){s.master.disconnect();if(s.fxb)s.fxb.disconnect();if(s.clickBus)s.clickBus.disconnect()},600);mark(null);sync()}
+  function stop(){if(!st)return;var s=st;st=null;setTimeout(drawMP,0);clearInterval(s.timer);var t=ctx.currentTime;s.master.gain.setTargetAtTime(0,t,.05);if(s.clickBus)s.clickBus.gain.setTargetAtTime(0,t,.02);if(s.snd)Object.keys(s.snd).forEach(function(id){s.snd[id].forEach(function(g){g.gain.setTargetAtTime(0,t,.03)})});if(s.fxb)s.fxb.gain.setTargetAtTime(0,t+2.5,.5);/* the room and delay ring out after Stop */
+    setTimeout(function(){s.master.disconnect()},600);setTimeout(function(){if(s.fxb)s.fxb.disconnect();if(s.clickBus)s.clickBus.disconnect()},5000);mark(null);sync()}
   function msg(pi,txt){var r=document.querySelector('.btrow[data-pi="'+pi+'"] .btmsg');if(r)r.textContent=txt||""}
   var lastBand="ac";try{var lb0=localStorage.getItem("alf-bt-last");if(lb0==='cu'||BANDS[lb0])lastBand=lb0}catch(e){}
   var lastPi=null;
@@ -2138,7 +2139,7 @@ var BT=(function(){
   var VXR={vx_drum:"nice_drum_room",vx_salon:"french_18th_century_salon",vx_hall:"musikvereinsaal",vx_church:"st_nicolaes_church"},VXB="https://oramics.github.io/sampled/IR/Voxengo/samples/",VXAB={},VXDEC={},vxErr=null;
   function vxIR(c,room){var k=room+"|"+c.sampleRate;if(VXDEC[k])return VXDEC[k];
     if(!VXAB[room])VXAB[room]=fetch(VXB+VXR[room]+".wav").then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()});
-    return VXDEC[k]=VXAB[room].then(function(ab){return new Promise(function(res,rej){var p=c.decodeAudioData(ab.slice(0),res,rej);if(p&&p.then)p.then(res,rej)})}).catch(function(e){delete VXDEC[k];delete VXAB[room];throw e})}
+    return VXDEC[k]=VXAB[room].then(function(ab){return new Promise(function(res,rej){var p=c.decodeAudioData(ab.slice(0),res,rej);if(p&&p.then)p.then(res,rej)}).then(unitIR)}).catch(function(e){delete VXDEC[k];delete VXAB[room];throw e})}
   var DTS={q:["quarter note","dörtlük"],d8:["dotted eighth","noktalı sekizlik"],e:["eighth note","sekizlik"]};
   function sendOf(k,w){var x=FX.snd[k];return x&&typeof x[w]==="number"?x[w]:(w==="r"?1:0)}
   var IRC={};
@@ -2146,8 +2147,10 @@ var BT=(function(){
   function irOf(c,room){var k=room+"|"+c.sampleRate;if(IRC[k])return IRC[k];var P={studio:[1.8,0,.6,3],hall:[3.2,.025,.75,2.2],hamam:[4.5,.008,.35,1.6]}[room],sr=c.sampleRate,pd=Math.floor(P[1]*sr),len=Math.floor(P[0]*sr)+pd,ir=c.createBuffer(2,len,sr);
     for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch),lp=0;for(var i=pd;i<len;i++){var x=(i-pd)/(len-pd);lp=lp*P[2]+(Math.random()*2-1)*(1-P[2]);d[i]=lp*Math.pow(1-x,P[3])}
       if(room==="hamam")for(var r=0;r<24;r++){var at=pd+Math.floor((.004+Math.random()*.09)*sr);if(at<len)d[at]+=(Math.random()<.5?-1:1)*(.5-r*.015)}}
-    return IRC[k]=ir}
-  function mkFx(c,dest,bp){var o={rev:null,del:null,ready:Promise.resolve()};if(FX.room!=="dry"){var cv=c.createConvolver(),room=FX.room;if(VXR[room]){o.ready=vxIR(c,room).then(function(b){cv.buffer=b;vxErr=null},function(){vxErr=room})}else cv.buffer=irOf(c,room);var wet=c.createGain();wet.gain.value={studio:.22,hall:.26,hamam:.3,vx_drum:.22,vx_salon:.24,vx_hall:.26,vx_church:.28}[room];cv.connect(wet);wet.connect(dest);o.rev=cv}
+    return IRC[k]=unitIR(ir)}
+  /* scale an impulse response to unit energy (sum of squares 1 per channel), so the wet level is set by the room's gain alone and rooms can be compared */
+  function unitIR(b){for(var ch=0;ch<b.numberOfChannels;ch++){var d=b.getChannelData(ch),e=0;for(var i=0;i<d.length;i++)e+=d[i]*d[i];if(e>0){var g=1/Math.sqrt(e);for(i=0;i<d.length;i++)d[i]*=g}}return b}
+  function mkFx(c,dest,bp){var o={rev:null,del:null,ready:Promise.resolve()};if(FX.room!=="dry"){var cv=c.createConvolver(),room=FX.room;cv.normalize=false;if(VXR[room]){o.ready=vxIR(c,room).then(function(b){cv.buffer=b;vxErr=null},function(){vxErr=room})}else cv.buffer=irOf(c,room);var wet=c.createGain();wet.gain.value={studio:.25,hall:.28,hamam:.45,vx_drum:.25,vx_salon:.32,vx_hall:.35,vx_church:.45}[room];/* wet level against dry with unit-energy IRs: about -12, -9, -7 dB */cv.connect(wet);wet.connect(dest);o.rev=cv}
     var dl=c.createDelay(2),fb=c.createGain(),dw=c.createGain(),lp=c.createBiquadFilter();dl.delayTime.value=60/bp*({q:1,d8:.75,e:.5}[FX.dt]);fb.gain.value=.32;lp.type="lowpass";lp.frequency.value=3800;dw.gain.value=.35;
     dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(dw);dw.connect(dest);if(o.rev)dw.connect(o.rev);o.del=dl;return o}
   function mkBus(c,B,band,master,st0lvl,fx,snd){var bus={};B.parts.forEach(function(id){var inp=c.createGain(),tail=inp,lvl=c.createGain();lvl.gain.value=B.mix[id][0];
@@ -2217,6 +2220,14 @@ var BT=(function(){
             for(var m=28;m<=93;m++){var fq=440*Math.pow(2,(m-69)/12),w=2*Math.cos(2*Math.PI*fq/sr),s1=0,s2=0;for(var i=a;i<z;i++){var s0=d[i]+w*s1-s2;s2=s1;s1=s0}e[m%12]+=s1*s1+s2*s2-w*s1*s2}
             rows.push(e)}
           outp[part]=rows;return outp})})},Promise.resolve({}))}).then(function(r){ctx=saveCtx;st=saveSt;return r})}
+  /* warm-up: pointing at (or touching, or tabbing to) a band button fetches and decodes that band's notes for that card before the click; after the first tap anywhere, the last band used is fetched in the background (fetch only, the service worker keeps it) */
+  var warmed={};
+  function prewarm(btn){try{var row=btn.closest(".btrow");if(!row)return;var pi=rowPi(btn),band=btn.dataset.band;if(band==="cu"&&!csel.length)return;var B=bandOf(band);if(!B.parts.length)return;
+      var key=pi+"|"+band+"|"+(pi==="song"?SONG.key+"|"+SONG.blocks.length:pi==="free"?FREE.toks.join(","):progT(pi))+"|"+RH.meter;if(warmed[key])return;warmed[key]=1;initCtx();
+      var nd=neededNotes(pi,band,RH.meter);B.parts.forEach(function(id){var sid=B.src?B.src[id]:id;load(sid,nd[sid]).catch(function(){delete warmed[key]})})}catch(e){}}
+  ["pointerover","focusin","touchstart"].forEach(function(ev){document.addEventListener(ev,function(e){var b=e.target&&e.target.closest&&e.target.closest(".btplay");if(b&&!st)prewarm(b)},{passive:true})});
+  var idleDone=false;document.addEventListener("pointerdown",function(){if(idleDone)return;idleDone=true;var had=false;try{had=!!localStorage.getItem("alf-bt-last")}catch(e){}if(!had)return;
+    var go=function(){try{initCtx();var B=bandOf(lastBand);B.parts.forEach(function(id){base(B.src?B.src[id]:id).catch(function(){})})}catch(e){}};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,1500)},{passive:true});
   plist.addEventListener("click",onClick);plist.addEventListener("input",onInput);plist.addEventListener("change",onChange);
   /* share links: #c=<card id>&k=<tonic>&i=<instrument> opens a card in a key; #f=<chords>&m=<M|m>&k=<tonic> loads Pick your own chords */
   function shareUrl(pi){var base=location.href.split("#")[0],q;
@@ -2237,7 +2248,7 @@ var BT=(function(){
     el.addEventListener("pointerdown",rDown);document.addEventListener("pointermove",rMove);document.addEventListener("pointerup",rUp);document.addEventListener("pointercancel",rUp);
     var rt=0;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(drawWaves,150)});drawRec();loadSess()})();
   BT.drawRec=function(){if(!RQ.on&&!RQ.playing)drawRec()};BT._rq=RQ;BT._rs=function(){return RS};BT._wavOf=wavOf;BT._renderBand=renderBand;
-  BT.openStage=openStage;BT._outComp=function(){return outComp};BT._vxErr=function(){return vxErr};BT._runs=runsFor;BT.cacheBands=cacheBands;BT.keyAct=keyAct;BT.closeStage=closeStage;BT._barsOf=barsOf;BT._vf=voicingsFor;BT.drawFree=drawFree;BT._cvol=function(){return cvol};BT._free=function(){return FREE};BT._mkTok=mkTok;BT._DEG=DEG;BT._BDEG=BDEG;BT._freeName=fName;
+  BT.openStage=openStage;BT._outComp=function(){return outComp};BT._vxErr=function(){return vxErr};BT._need=neededNotes;BT._runs=runsFor;BT.cacheBands=cacheBands;BT.keyAct=keyAct;BT.closeStage=closeStage;BT._barsOf=barsOf;BT._vf=voicingsFor;BT.drawFree=drawFree;BT._cvol=function(){return cvol};BT._free=function(){return FREE};BT._mkTok=mkTok;BT._DEG=DEG;BT._BDEG=BDEG;BT._freeName=fName;
   return BT;
 })();
 window.__bt=BT;
