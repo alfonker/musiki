@@ -1218,14 +1218,16 @@ function progLede(){
    n+' progressions and '+ns+' example songs from web sources, each linked on its card ('+srcs+'). Shown in C major or A minor by default, blues in A; transpose moves everything together. Numerals are always measured from the tonic\'s major scale, so A minor\'s F chord is ♭VI. Song titles link to a YouTube video found by searching title and artist; hover a link to see which video it is.',
    'Her kartta bağlantısı verilen internet kaynaklarından ('+srcs+') '+n+' yürüyüş ve '+ns+' örnek şarkı. Varsayılan olarak Do majör ya da La minörde, blues yürüyüşleri La\'da gösterilir; transpoze hepsini birlikte kaydırır. Romen rakamları her zaman toniğin majör dizisine göre ölçülür, yani La minördeki F akoru ♭VI\'dır. Şarkı adları, ad ve sanatçıyla yapılan aramada bulunan bir YouTube videosuna bağlanır; hangi video olduğunu görmek için bağlantının üzerine gel.');
   document.getElementById("progfoot").innerHTML=L(
-   'David Bennett entries were extracted from the auto-generated captions of each video and cross-checked against the video chapters. Cohen and Dylan entries come from the user-transcribed charts on Cohen Chords and dylanchords: keys and numerals were worked out by script, and each example was checked against the chart, not against the recording. The other entries follow the article linked on the card. The Acoustic, Rock, Hard rock and Custom buttons (on each card and in the song builder) play recorded instrument samples, fetched on first press: MIDI.js renders of the MusyngKite (CC BY-SA 3.0) and Fluid R3 (CC BY 3.0) soundfonts by gleitz and paulrosen, the Smolken double bass (royalty-free), the Versilian Community Sample Library cajon and tambourine (CC0) and the FreePats ukulele (CC0). Every chord the band plays is built from the numeral shown on the card.',
-   'David Bennett girdileri her videonun otomatik altyazılarından çıkarıldı ve video bölümleriyle karşılaştırıldı. Cohen ve Dylan girdileri Cohen Chords ve dylanchords\'taki kullanıcı transkripsiyonlarından geliyor: ton ve numaralar betikle çıkarıldı, her örnek kayıtla değil şemayla karşılaştırıldı. Diğer girdiler kartta bağlantısı verilen makaleye dayanıyor. Akustik, Rock, Hard rock ve Kendi grubun düğmeleri (her kartta ve şarkı oluşturucuda), ilk basışta indirilen gerçek enstrüman kayıtlarını çalar: gleitz ve paulrosen\'in MusyngKite (CC BY-SA 3.0) ve Fluid R3 (CC BY 3.0) soundfont dönüşümleri, Smolken kontrbası (telifsiz), Versilian Community Sample Library cajon ve tefi (CC0) ve FreePats ukulelesi (CC0). Grubun çaldığı her akor karttaki Romen rakamından üretilir.');
+   'David Bennett entries were extracted from the auto-generated captions of each video and cross-checked against the video chapters. Cohen and Dylan entries come from the user-transcribed charts on Cohen Chords and dylanchords: keys and numerals were worked out by script, and each example was checked against the chart, not against the recording. The other entries follow the article linked on the card. The Acoustic, Rock, Hard rock and Custom buttons (on each card and in the song builder) play recorded instrument samples, fetched on first press: MIDI.js renders of the MusyngKite (CC BY-SA 3.0) and Fluid R3 (CC BY 3.0) soundfonts by gleitz and paulrosen, the Splendid Grand Piano (Steinway samples released into the public domain by Akai, SFZ mapping by kinwie), the jRhodes3d electric piano by Jeff Learman (samples CC BY), the Smolken double bass (royalty-free), the Versilian Community Sample Library cajon and tambourine (CC0) and the FreePats ukulele (CC0). Every chord the band plays is built from the numeral shown on the card.',
+   'David Bennett girdileri her videonun otomatik altyazılarından çıkarıldı ve video bölümleriyle karşılaştırıldı. Cohen ve Dylan girdileri Cohen Chords ve dylanchords\'taki kullanıcı transkripsiyonlarından geliyor: ton ve numaralar betikle çıkarıldı, her örnek kayıtla değil şemayla karşılaştırıldı. Diğer girdiler kartta bağlantısı verilen makaleye dayanıyor. Akustik, Rock, Hard rock ve Kendi grubun düğmeleri (her kartta ve şarkı oluşturucuda), ilk basışta indirilen gerçek enstrüman kayıtlarını çalar: gleitz ve paulrosen\'in MusyngKite (CC BY-SA 3.0) ve Fluid R3 (CC BY 3.0) soundfont dönüşümleri, Splendid Grand Piano (Akai\'nin kamu malı yaptığı Steinway kayıtları, SFZ eşlemesi kinwie), Jeff Learman\'ın jRhodes3d elektrik piyanosu (kayıtlar CC BY), Smolken kontrbası (telifsiz), Versilian Community Sample Library cajon ve tefi (CC0) ve FreePats ukulelesi (CC0). Grubun çaldığı her akor karttaki Romen rakamından üretilir.');
 }
 function ovCount(){var n=PROGS.length,so={};PROGS.forEach(function(p){p.s.forEach(function(x){so[x.split("|").slice(0,2).join("|")]=1})});document.getElementById("ovcount").textContent=L("Put together to be of some use for songwriting and the like: "+n+" chord progressions and "+Object.keys(so).length+" example songs.","Şarkı markı işlerine faydası olsun maksadıylan: "+n+" akor yürüyüşü ve "+Object.keys(so).length+" örnek şarkı.")}
 /* ---------- backing tracks (Acoustic / Rock) ---------- */
 var BT=(function(){
   var GL="https://gleitz.github.io/midi-js-soundfonts/",VC="https://smpldsnds.github.io/sgossner-vcsl/Idiophones/Struck%20Idiophones/",VM="https://smpldsnds.github.io/sgossner-vcsl/Membranophones/Struck%20Membranophones/";
   /* every source below was checked to load cross-origin; licences in the page footer */
+  /* Splendid Grand Piano: Steinway samples released into the public domain by Akai, mapped to SFZ by kinwie (sfzinstruments), mirrored with m4a files by smpldsnds; 4 velocity layers, the three from 41 to 100 are used */
+  var SPL="https://smpldsnds.github.io/sfzinstruments-splendid-grand-piano/",JRH="https://smpldsnds.github.io/sfzinstruments-jlearman-jrhodes3d/";
   var SRC={
     steelA:{t:"mjs",url:GL+"MusyngKite/acoustic_guitar_steel-mp3.js",lo:38,hi:84},
     steelB:{t:"mjs",url:GL+"FluidR3_GM/acoustic_guitar_steel-mp3.js",lo:38,hi:84},
@@ -1233,7 +1235,7 @@ var BT=(function(){
     uke:{t:"sfz",url:"https://cdn.jsdelivr.net/gh/freepats/ukulele1@master/Ukulele%2020260811.sfz",base:"https://cdn.jsdelivr.net/gh/freepats/ukulele1@master/",ext:null},
     cello:{t:"mjs",url:GL+"MusyngKite/cello-mp3.js",lo:36,hi:72},
     dbass:{t:"sfz",url:"https://smpldsnds.github.io/sfzinstruments-dsmolken-double-bass/d_smolken_rubner_bass_pizz.sfz",base:"https://smpldsnds.github.io/sfzinstruments-dsmolken-double-bass/",ext:".m4a",keys:[24,57],vel:[75,120]},
-    piano:{t:"mjs",url:GL+"MusyngKite/acoustic_grand_piano-mp3.js",lo:40,hi:84},
+    piano:{t:"sfz",url:SPL+"Splendid%20Grand%20Piano.sfz",base:SPL+"samples/",ext:".m4a",lazy:true,inc:[/^Data\//,"data/"],pre:"",dp:true,keys:[33,96],vel:[41,100],maxDur:5,gain:.04}/* gain: its samples measured about 28 dB louder (RMS) than the MusyngKite piano the mix was set with */,
     cajon:{t:"sfz",url:VC+"Cajon.sfz",base:VC,ext:".m4a"},
     tamb:{t:"sfz",url:VC+"Tambourine%201.sfz",base:VC,ext:".m4a"},
     darbuka:{t:"sfz",url:VM+"Darbuka.sfz",base:VM,ext:".m4a"},framedrum:{t:"sfz",url:VM+"Frame%20Drum.sfz",base:VM,ext:".m4a"},zil:{t:"sfz",url:VC+"Finger%20Cymbals.sfz",base:VC,ext:".m4a"},
@@ -1243,7 +1245,7 @@ var BT=(function(){
     organ:{t:"mjs",url:GL+"MusyngKite/drawbar_organ-mp3.js",lo:36,hi:84},
     dgA:{t:"mjs",url:GL+"MusyngKite/distortion_guitar-mp3.js",lo:38,hi:76},
     dgB:{t:"mjs",url:GL+"FluidR3_GM/distortion_guitar-mp3.js",lo:45,hi:84},
-    ekeys:{t:"mjs",url:GL+"MusyngKite/electric_piano_1-mp3.js",lo:48,hi:84},
+    ekeys:{t:"sfz",url:JRH+"jRhodes3d-mono-no-xfade.sfz",base:JRH,ext:".m4a",lazy:true,keys:[48,88],vel:[48,95],maxDur:4,gain:.043}/* jRhodes3d, 5 velocity layers; gain: layer 73-95 measured 21 dB (RMS) above the GM electric piano the mix was set with, and the file adds +6 dB (master volume) */,
     kit:{t:"mjs",url:"https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/percussion-mp3.js",notes:[36,38,42,43,45,47,48,49,50,51,52,56,60,61,62,63,64,70,75,80,81]}
   };
   var BANDS={
@@ -1273,21 +1275,39 @@ var BT=(function(){
     var ok=[];if(s.notes)ok=s.notes.filter(function(n){return map[mname(n)]});else for(var q=s.lo;q<=s.hi;q++)if(map[mname(q)])ok.push(q);if(!ok.length)throw new Error("no notes");
     return {t:"mjs",bufs:{},map:map,ok:ok,pend:{}}})}
   /* decode the wanted notes (each one clamped to the nearest note the instrument allows, so out-of-tune ranges stay excluded) */
-  function need(inst,notes){if(inst.t!=="mjs")return Promise.resolve(inst);var jobs=[],seen={};(notes||inst.ok).forEach(function(n){var k=inst.ok.indexOf(n)>=0?n:inst.ok.reduce(function(a,b){return Math.abs(b-n)<Math.abs(a-n)?b:a});
+  function need(inst,notes){if(inst.t==="sfz"){if(!inst.lazy)return Promise.resolve(inst);var want=inst.regs.filter(function(r){return (notes||[]).some(function(n){return n>=r.lo&&n<=r.hi})});if(!notes)want=inst.regs;
+      return Promise.all(want.map(function(r){return sfzBuf(inst.src,r).catch(function(){})})).then(function(){if(!inst.regs.some(function(r){return r.buf}))throw new Error("no samples");return inst})}
+    if(inst.t!=="mjs")return Promise.resolve(inst);var jobs=[],seen={};(notes||inst.ok).forEach(function(n){var k=inst.ok.indexOf(n)>=0?n:inst.ok.reduce(function(a,b){return Math.abs(b-n)<Math.abs(a-n)?b:a});
       if(seen[k]||inst.bufs[k])return;seen[k]=1;if(!inst.pend[k])inst.pend[k]=decode(b64(inst.map[mname(k)])).then(function(b){inst.bufs[k]=b},function(){delete inst.pend[k]});jobs.push(inst.pend[k])});
     return Promise.all(jobs).then(function(){if(!Object.keys(inst.bufs).length)throw new Error("no notes");return inst})}
   /* small SFZ reader: global/group/region opcodes, key ranges, velocity layers, round robins, tune, volume, offset */
-  function loadSfz(s){return getText(s.url).then(function(t){
-    t=t.replace(/\/\/[^\n]*/g,"");var regs=[],glob={},grp={},cur=null,mode=null;
-    t.split(/(<\w+>)/).forEach(function(tok){var h=/^<(\w+)>$/.exec(tok);if(h){mode=h[1];if(mode==="global")cur=glob={};else if(mode==="group"){cur=grp={}}else if(mode==="region"){cur={};regs.push({g:grp,r:cur,gl:glob})}else cur={};return}
-      if(!cur)return;tok.split(/\n/).forEach(function(l){var m=/^\s*(\w+)=(.*?)\s*$/.exec(l);if(m)cur[m[1]]=m[2]})});
-    regs=regs.map(function(x){var o={};[x.gl,x.g,x.r].forEach(function(src){for(var k in src)o[k]=src[k]});
-      var lo=o.key!==undefined?+o.key:+(o.lokey||0),hi=o.key!==undefined?+o.key:+(o.hikey||127);
-      return {lo:lo,hi:hi,c:o.pitch_keycenter!==undefined?+o.pitch_keycenter:(o.key!==undefined?+o.key:60),tune:+(o.tune||0),vol:+(o.volume||0),off:+(o.offset||0),lv:+(o.lovel||0),hv:+(o.hivel||127),sl:+(o.seq_length||1),sp:+(o.seq_position||1),rel:o.ampeg_release!==undefined?+o.ampeg_release:.3,smp:o.sample}});
+  /* SFZ: #define / #include (ARIA style) expanded in order, several opcodes per line, global/group/region inheritance, key ranges, velocity layers, round robins, tune, volume, offset.
+     Lazy instruments decode a region only when a note needs it (need), cut to maxDur seconds */
+  function sfzPre(t,s,defs){var out=[],jobs=[];t=t.replace(/\r/g,"").replace(/\/\/[^\n]*/g,"");
+    function sub(x){return x.replace(/\$\w+/g,function(v){return defs[v]!==undefined?defs[v]:v})}
+    var parts=[];t.split("\n").forEach(function(l){var d=/^\s*#define\s+(\$\w+)\s+(.+?)\s*$/.exec(l),c=/^\s*#include\s+"(.+)"/.exec(l);
+      if(d){parts.push({def:[d[1],d[2]]});return}if(c){parts.push({inc:c[1]});return}parts.push({txt:l})});
+    var acc=Promise.resolve();parts.forEach(function(p){acc=acc.then(function(){if(p.def){defs[p.def[0]]=p.def[1];return}if(p.txt!==undefined){out.push(sub(p.txt));return}
+      var path=sub(p.inc);if(s.inc)path=path.replace(s.inc[0],s.inc[1]);var u=s.url.replace(/[^\/]*$/,"")+path.split("/").map(encodeURIComponent).join("/");
+      return getText(u).then(function(x){return sfzPre(x,s,defs)}).then(function(x){out.push(x)})})});
+    return acc.then(function(){return out.join("\n")})}
+  /* SFZ key: a MIDI number or a note name with C4 = 60 (C1, Ab1, F#3) */
+  function kn(v){v=String(v).trim();if(/^-?\d+$/.test(v))return +v;var m=/^([A-Ga-g])([#b]?)(-?\d+)$/.exec(v);if(!m)return NaN;
+    return 12*(+m[3]+1)+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1].toLowerCase()]+(m[2]==="#"?1:m[2]==="b"?-1:0)}
+  function loadSfz(s){return getText(s.url).then(function(t){return sfzPre(t,s,{})}).then(function(t){
+    var regs=[],glob={},mst={},grp={},ctl={},cur=null,mode=null;
+    t.split(/(<\w+>)/).forEach(function(tok){var h=/^<(\w+)>$/.exec(tok);if(h){mode=h[1];if(mode==="global")cur=glob={};else if(mode==="master"){cur=mst={};grp={}}else if(mode==="group"){cur=grp={}}else if(mode==="region"){cur={};regs.push({g:grp,m:mst,r:cur,gl:glob})}else if(mode==="control")cur=ctl;else cur={};return}
+      if(!cur)return;tok.split(/\n/).forEach(function(l){var re=/(\w+)=(.*?)(?=\s+\w+=|\s*$)/g,m;while((m=re.exec(l)))cur[m[1]]=m[2].trim()})});
+    var pre=s.pre!==undefined?s.pre:(ctl.default_path||"")+(ctl.prefix_sfz_path||"");/* the Splendid mirror moved Samples/ to samples/, so its base already holds that folder (pre:"") */
+    regs=regs.map(function(x){var o={};[x.gl,x.m,x.g,x.r].forEach(function(src){for(var k in src)o[k]=src[k]});
+      var lo=o.key!==undefined?kn(o.key):kn(o.lokey||0),hi=o.key!==undefined?kn(o.key):kn(o.hikey||127);
+      return {lo:lo,hi:hi,c:o.pitch_keycenter!==undefined?kn(o.pitch_keycenter):(o.key!==undefined?kn(o.key):60),tune:+(o.tune||0),vol:+(o.volume||0)+(+(o.group_volume||0))+(+(o.master_volume||0)),off:+(o.offset||0),lv:+(o.lovel||0),hv:+(o.hivel||127),sl:+(o.seq_length||1),sp:+(o.seq_position||1),rel:o.ampeg_release!==undefined?+o.ampeg_release:.3,smp:o.sample&&pre+o.sample,ped:o.locc64!==undefined&&+o.locc64>0}}).filter(function(r){return r.smp&&!r.ped});/* regions that sound only with the sustain pedal down (string resonance) are left out */
     if(s.keys)regs=regs.filter(function(r){return r.hi>=s.keys[0]&&r.lo<=s.keys[1]});
     if(s.vel)regs=regs.filter(function(r){return r.lv<=s.vel[1]&&r.hv>=s.vel[0]});
-    return Promise.all(regs.map(function(r){var p=r.smp.replace(/\\/g,"/");if(s.ext)p=p.replace(/\.(wav|flac|ogg)$/i,s.ext);
-      return getBuf(s.base+p.split("/").map(encodeURIComponent).join("/")).then(function(b){r.buf=b})})).then(function(){return {t:"sfz",regs:regs,rr:{}}})})}
+    var inst={t:"sfz",regs:regs,rr:{},lazy:!!s.lazy,src:s};if(s.lazy){if(!regs.length)throw new Error("no regions");return inst}
+    return Promise.all(regs.map(function(r){return sfzBuf(s,r)})).then(function(){return inst})})}
+  function sfzBuf(s,r){if(r.buf)return Promise.resolve(r);if(r.pend)return r.pend;var p=r.smp.replace(/\\/g,"/");if(s.ext)p=p.replace(/\.(wav|flac|ogg)$/i,s.ext);
+    return r.pend=getBuf(s.base+p.split("/").map(encodeURIComponent).join("/")).then(function(b){if(s.maxDur&&b.duration>s.maxDur+.2){var n=Math.floor((s.maxDur+.2)*b.sampleRate),nb=ctx.createBuffer(b.numberOfChannels,n,b.sampleRate);for(var ch=0;ch<b.numberOfChannels;ch++){var d=b.getChannelData(ch).subarray(0,n),fl=Math.floor(.2*b.sampleRate);d=new Float32Array(d);for(var i=0;i<fl;i++)d[n-fl+i]*=1-i/fl;nb.getChannelData(ch).set(d)}b=nb}r.buf=b;return r},function(e){r.pend=null;throw e})}
   function base(id){if(!cache[id])cache[id]=(SRC[id].t==="mjs"?loadMjs(SRC[id]):loadSfz(SRC[id])).catch(function(e){delete cache[id];throw e});return cache[id]}
   function load(id,notes){return base(id).then(function(inst){return need(inst,notes)})}
   /* master: glue compressor (-14 dB, 3:1) into a limiter (-2 dB, 20:1, 1 ms attack) so loud passages and added instruments do not clip */
@@ -1335,8 +1355,10 @@ var BT=(function(){
     if(inst.t==="mjs"){buf=inst.bufs[n];if(!buf){if(inst.map&&!inst.pend[n]&&inst.ok.indexOf(n)>=0)need(inst,[n]).catch(function(){});var k=Object.keys(inst.bufs).map(Number).sort(function(a,b){return Math.abs(a-n)-Math.abs(b-n)})[0];buf=inst.bufs[k];rate=Math.pow(2,(n-k)/12)}}
     else{var v127=Math.max(1,Math.min(127,Math.round(vel))),cand=inst.regs.filter(function(r){return n>=r.lo&&n<=r.hi&&v127>=r.lv&&v127<=r.hv});
       if(!cand.length)cand=inst.regs.filter(function(r){return n>=r.lo&&n<=r.hi});if(!cand.length)return;
+      if(inst.lazy){var ld=cand.filter(function(r){return r.buf});if(!ld.length){need(inst,[n]).catch(function(){});var lv0=cand[0].lv,any=inst.regs.filter(function(r){return r.buf});if(!any.length)return;
+        any.sort(function(a,b){return (Math.abs(a.c-n)+(a.lv===lv0?0:6))-(Math.abs(b.c-n)+(b.lv===lv0?0:6))});ld=[any[0]]}cand=ld}
       var sl=cand[0].sl;if(sl>1){var key=n+"|"+cand[0].lv,c=(inst.rr[key]=((inst.rr[key]||0)%sl)+1);cand=cand.filter(function(r){return r.sp===c}).concat(cand)}
-      var r=cand[0];buf=r.buf;rate=Math.pow(2,(n-r.c)/12+r.tune/1200);g*=Math.pow(10,r.vol/20);off=r.off/buf.sampleRate}
+      var r=cand[0];buf=r.buf;rate=Math.pow(2,(n-r.c)/12+r.tune/1200);g*=Math.pow(10,r.vol/20)*(inst.src&&inst.src.gain||1);off=r.off/buf.sampleRate}
     if(!buf||t<ctx.currentTime)return;
     var src=ctx.createBufferSource();src.buffer=buf;src.playbackRate.value=rate;var gn=ctx.createGain(),atk=o.atk||.004;
     gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g,t+atk);src.connect(gn);gn.connect(bus[part]);
@@ -2070,10 +2092,15 @@ var BT=(function(){
   function songChange(e){var t=e.target;if(t.classList.contains("sgkey")){var dk=+t.value-SONG.key;SONG.key=+t.value;SONG.blocks.forEach(function(b){lyTrans(b,dk)});songEdit();return}var li=t.closest(".sgblk");if(!li)return;var bi=+li.dataset.bi;
     if(t.classList.contains("sgsec"))SONG.blocks[bi].sec=t.value;else if(t.classList.contains("sgrep"))SONG.blocks[bi].rep=+t.value;else if(t.classList.contains("sgtm"))SONG.blocks[bi].tm=t.value;else return;saveSong();if(t.classList.contains("sgrep")||t.classList.contains("sgtm"))drawSong(true)}
   function tick(){if(!st)return;var now=ctx.currentTime;
-    while(st.next<now+.25){var L1=seqLen();if(!L1||(!st.loop&&st.bar>0&&st.bar%L1===0)||(st.endBar!=null&&st.bar>=st.endBar)){finish();return}
+    while(st.next<now+(document.hidden?1.2:.25)){var L1=seqLen();if(!L1||(!st.loop&&st.bar>0&&st.bar%L1===0)||(st.endBar!=null&&st.bar>=st.endBar)){finish();return}
       clickBar(st.next);bar(st.bar,seqAt(st.bar),st.next);st.next+=st.M.q*60/st.bpm;st.bar++}
     while(st.marks.length&&st.marks[0].t<=now+.02){var mo=st.marks.shift();mark(mo.mk);livePos(mo)}}
-  function finish(){var s=st;s.ending=true;clearInterval(s.timer);s.timer=setInterval(function(){
+  /* the scheduler's clock runs in a worker: main-thread timers are throttled (to about once a second) when the tab is in the background or the page is busy, which used to leave gaps; a worker keeps ticking every 25 ms. Fallback: setInterval */
+  var TW=null,twFn=null;
+  function clock(fn){twFn=fn;if(TW===null){try{TW=new Worker(URL.createObjectURL(new Blob(["var h=null;onmessage=function(e){clearInterval(h);if(e.data>0)h=setInterval(function(){postMessage(0)},e.data)}"],{type:"text/javascript"})));TW.onmessage=function(){if(twFn)twFn()}}catch(e){TW=false}}
+    if(TW){TW.postMessage(25);return {stop:function(){if(twFn===fn){twFn=null;TW.postMessage(0)}}}}var h=setInterval(fn,25);return {stop:function(){clearInterval(h)}}}
+  function stopClock(s){if(s.timer&&s.timer.stop)s.timer.stop();else clearInterval(s.timer)}
+  function finish(){var s=st;s.ending=true;stopClock(s);s.timer=setInterval(function(){
       while(s.marks.length&&s.marks[0].t<=ctx.currentTime+.02)mark(s.marks.shift().mk);
       if(ctx.currentTime>s.next+1.5){stop()}},50)}
   /* ---- stage mode: large high-contrast chord names of the current song, card or own chords; follows playback ---- */
@@ -2096,7 +2123,7 @@ var BT=(function(){
     if(st.pi==="song"){var li=document.querySelectorAll("#songb .sgblk")[mk.blk];if(li){li.classList.add("btnow");var ch=li.querySelectorAll(".sgch")[mk.i];if(ch)ch.classList.add("btnow")}return}
     if(st.pi==="free"){var fc=document.querySelectorAll("#freeb .fch")[mk.i];if(fc)fc.classList.add("btnow");return}
     var art=plist.querySelector('.prog[data-pi="'+st.pi+'"]');if(!art)return;var cells=art.querySelector(":scope > .cells");if(cells&&cells.children[mk.i])cells.children[mk.i].classList.add("btnow")}
-  function stop(){if(!st)return;var s=st;st=null;setTimeout(drawMP,0);clearInterval(s.timer);var t=ctx.currentTime;s.master.gain.setTargetAtTime(0,t,.05);if(s.clickBus)s.clickBus.gain.setTargetAtTime(0,t,.02);if(s.snd)Object.keys(s.snd).forEach(function(id){s.snd[id].forEach(function(g){g.gain.setTargetAtTime(0,t,.03)})});if(s.fxb)s.fxb.gain.setTargetAtTime(0,t+2.5,.5);/* the room and delay ring out after Stop */
+  function stop(){if(!st)return;var s=st;st=null;setTimeout(drawMP,0);stopClock(s);var t=ctx.currentTime;s.master.gain.setTargetAtTime(0,t,.05);if(s.clickBus)s.clickBus.gain.setTargetAtTime(0,t,.02);if(s.snd)Object.keys(s.snd).forEach(function(id){s.snd[id].forEach(function(g){g.gain.setTargetAtTime(0,t,.03)})});if(s.fxb)s.fxb.gain.setTargetAtTime(0,t+2.5,.5);/* the room and delay ring out after Stop */
     setTimeout(function(){s.master.disconnect()},600);setTimeout(function(){if(s.fxb)s.fxb.disconnect();if(s.clickBus)s.clickBus.disconnect()},5000);mark(null);sync()}
   function msg(pi,txt){var r=document.querySelector('.btrow[data-pi="'+pi+'"] .btmsg');if(r)r.textContent=txt||""}
   var lastBand="ac";try{var lb0=localStorage.getItem("alf-bt-last");if(lb0==='cu'||BANDS[lb0])lastBand=lb0}catch(e){}
@@ -2128,7 +2155,7 @@ var BT=(function(){
       st.clickBus=ctx.createGain();st.clickBus.gain.value=1;st.clickBus.connect(outComp);
       if(opts){st.bar=opts.from||0;st.endBar=opts.endBar;st.loop=false;st.bpm=opts.bpm||bpm;st.lockBpm=true;st.recHook=true;if(typeof opts.vol==="number")master.gain.value=opts.vol;if(opts.countIn){clickBar(st.next,true);st.next+=st.M.q*60/st.bpm}if(opts.onStart)opts.onStart(st)}
       else if(RH.cin){clickBar(st.next,true);st.next+=st.M.q*60/st.bpm}
-      st.timer=setInterval(tick,25);tick();sync();
+      st.timer=clock(tick);tick();sync();
       msg(pi,fails.length?L("Not loaded: ","Yüklenemedi: ")+fails.map(pname).join(", "):"");
     })}
   /* ---- room and delay (alf-bt-fx): room = dry | studio | hall | hamam; per-instrument reverb and delay sends keyed like levels ---- */
